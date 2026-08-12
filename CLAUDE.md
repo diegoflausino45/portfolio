@@ -1,0 +1,52 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+Personal portfolio site for Diego Flausino, built as an app-window UI inside the browser: the
+page itself never scrolls, only the content area within the window, and navigation happens
+exclusively through the horizontal tab menu (`NavBar`). Content is in Portuguese.
+
+Note the repo layout: the actual Vite project lives in the nested `portfolio/` subdirectory
+(i.e. `<repo-root>/portfolio/`), not at the repo root. Run all commands from there.
+
+## Commands
+
+```bash
+npm install       # install dependencies (Node.js 18+)
+npm run dev        # dev server at http://localhost:5173
+npm run build       # tsc -b (typecheck) + vite build -> dist/
+npm run preview     # preview the production build
+```
+
+There is no lint script and no test suite configured. `npm run build` is the closest thing to a
+correctness check available (it runs `tsc -b` before bundling, so type errors fail the build).
+
+## Architecture
+
+- **Stack**: Vite 6, React 19 + TypeScript, Tailwind CSS 4 (CSS-first, no `tailwind.config.js`),
+  React Router 7 (`HashRouter`), Framer Motion, Lucide icons.
+- **Content/presentation split**: all copy lives in `src/data/*.ts`, typed against
+  `src/types.ts`. Components render whatever the data files provide and have no hardcoded
+  content. When asked to change site text, edit the relevant `src/data/` file, not the
+  component/section markup.
+- **One section per route**: `src/App.tsx` defines the routes and maps each to a component in
+  `src/sections/`. Adding a new page means: create the section component, add the `<Route>` in
+  `App.tsx`, and add an entry in `src/data/navigation.ts`.
+- **`src/components/`** holds the structural/reusable pieces: `TitleBar` (breadcrumb, derived
+  from the matched `navigation.ts` entry), `NavBar` (tab menu), `Panel` (animated wrapper used
+  by every section), `ProjectCard`, `TimelineItem` (used for both experience and education), and
+  `ui.tsx` (small shared primitives: `SectionHeader`, `SubTitle`, `Card`, `Chip`, `ActionLink`).
+- **`@/*` path alias** maps to `src/*` (configured in both `vite.config.ts` and
+  `tsconfig.app.json`) — use `@/...` imports rather than relative paths across directories.
+- **HashRouter by design** (not `BrowserRouter`): allows static hosting anywhere (GitHub Pages,
+  Vercel, Netlify) without server rewrites, and keeps deep links like `site.com/#/projetos`
+  working with browser back/forward.
+- **Design tokens**: colors, shadows, and font live as CSS custom properties in the `@theme`
+  block of `src/index.css` (Tailwind v4 CSS-first theming) — e.g. changing `--color-brand`
+  propagates through buttons, links, icons, and highlights sitewide. There is no JS/TS theme
+  config to edit.
+- **Accessibility conventions already in place**: visible focus outlines, `aria-label` on
+  external links, `role="meter"` on language proficiency bars, and respect for reduced-motion.
+  Preserve these when touching related components.

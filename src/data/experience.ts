@@ -1,0 +1,74 @@
+import type { Education, Experience } from '@/types'
+
+export const experiences: Experience[] = [
+  {
+    role: 'Analista de TI Jr.',
+    company: 'Ultra Displays',
+    location: 'Cafelândia/SP',
+    period: 'ago/2025 – atual',
+    bullets: [
+      'Administração de ambientes Windows Server e Active Directory',
+      'Gerenciamento de usuários, permissões e políticas de acesso',
+      'Suporte técnico N1 e N2 (hardware, software e rede)',
+      'Diagnóstico e resolução de incidentes de sistemas e conectividade',
+      'Análise de logs e troubleshooting de falhas técnicas',
+      'Criação de scripts e automações para otimização de processos',
+      'Configuração de firewall e aplicação de regras de segurança',
+    ],
+    skills: [
+      'Resolução de problemas',
+      'Análise de sistemas',
+      'Documentação técnica',
+      'Automação',
+    ],
+  },
+  {
+    role: 'Analista de Suporte',
+    company: 'FoxLink Telecom',
+    location: 'Cafelândia/SP',
+    period: 'jun/2025 – ago/2025',
+    bullets: [
+      'Suporte técnico a clientes (remoto e presencial)',
+      'Diagnóstico e resolução de problemas de conectividade',
+      'Configuração e manutenção de roteadores, switches e Mikrotik',
+      'Atuação com redes FTTH (fibra óptica), OLTs e ONUs',
+      'Monitoramento e garantia da estabilidade dos serviços',
+    ],
+    skills: ['Infraestrutura de redes', 'Atendimento ao cliente', 'Troubleshooting'],
+  },
+  {
+    role: 'Estagiário',
+    company: 'Prefeitura Municipal de Cafelândia',
+    location: 'Cafelândia/SP',
+    period: 'out/2022 – fev/2023',
+    bullets: [
+      'Manutenção e configuração de computadores',
+      'Suporte a sistemas internos',
+      'Organização e manutenção de redes locais',
+    ],
+  },
+  {
+    role: 'Estagiário',
+    company: 'Meganet@DataBlue',
+    location: 'Cafelândia/SP',
+    period: 'jan/2021 – set/2021',
+    bullets: [
+      'Manutenção preventiva e corretiva de equipamentos',
+      'Controle de estoque de TI',
+      'Apoio no desenvolvimento web (HTML, CSS, Bootstrap)',
+    ],
+  },
+]
+
+export const education: Education[] = [
+  {
+    course: 'Análise e Desenvolvimento de Sistemas',
+    institution: 'Faculdade de Tecnologia de Lins (FATEC)',
+    period: '2022 – 2024',
+  },
+  {
+    course: 'Técnico em Desenvolvimento de Sistemas',
+    institution: 'Escola Técnica Estadual (ETEC)',
+    period: '2020 – 2021',
+  },
+]

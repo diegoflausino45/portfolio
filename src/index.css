@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------
+   Design tokens (Tailwind v4 — CSS first)
+   Geram utilitários automaticamente: bg-brand, text-ink, border-line...
+   --------------------------------------------------------------- */
+@theme {
+  --color-brand: #2563eb;
+  --color-brand-light: #3b82f6;
+  --color-brand-soft: #eef2f7;
+
+  --color-navy: #0f172a;
+  --color-ink: #1f2937;
+  --color-body: #4b5563;
+  --color-muted: #6b7280;
+
+  --color-surface: #f7f9fc;
+  --color-line: #e9edf2;
+  --color-line-strong: #e1e7ee;
+
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, Arial, sans-serif;
+
+  --shadow-window: 0 40px 80px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-card: 0 10px 22px rgba(15, 23, 42, 0.08);
+  --shadow-cta: 0 8px 18px rgba(37, 99, 235, 0.28);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  /* A página em si nunca rola — só o conteúdo dentro da janela. */
+  html,
+  body {
+    overflow: hidden;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-body);
+    background: radial-gradient(circle at 20% 15%, #1d4ed8 0%, #0f172a 55%, #0b1120 100%);
+  }
+
+  /* Foco visível para navegação por teclado */
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+@layer utilities {
+  /* Gradiente do avatar (iniciais) */
+  .avatar-gradient {
+    background: radial-gradient(
+      circle at 35% 30%,
+      var(--color-brand-light),
+      var(--color-navy) 80%
+    );
+  }
+
+  /* Scrollbar discreta dentro da janela */
+  .scrollbar-slim {
+    scrollbar-width: thin;
+    scrollbar-color: #d7dee8 transparent;
+  }
+  .scrollbar-slim::-webkit-scrollbar {
+    width: 8px;
+    height: 4px;
+  }
+  .scrollbar-slim::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-slim::-webkit-scrollbar-thumb {
+    background: #d7dee8;
+    border-radius: 999px;
+  }
+}

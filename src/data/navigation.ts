@@ -1,0 +1,20 @@
+import {
+  Briefcase,
+  FolderKanban,
+  GraduationCap,
+  Home,
+  Mail,
+  User,
+  Wrench,
+} from 'lucide-react'
+import type { NavItem } from '@/types'
+
+export const navItems: NavItem[] = [
+  { path: '/', label: 'Início', breadcrumb: 'início', icon: Home },
+  { path: '/sobre', label: 'Sobre', breadcrumb: 'sobre', icon: User },
+  { path: '/formacao', label: 'Formação', breadcrumb: 'formação', icon: GraduationCap },
+  { path: '/experiencia', label: 'Experiência', breadcrumb: 'experiência', icon: Briefcase },
+  { path: '/projetos', label: 'Projetos', breadcrumb: 'projetos', icon: FolderKanban },
+  { path: '/stack', label: 'Stack', breadcrumb: 'stack', icon: Wrench },
+  { path: '/contato', label: 'Contato', breadcrumb: 'contato', icon: Mail },
+]
