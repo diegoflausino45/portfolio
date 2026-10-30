@@ -9,9 +9,12 @@ export function Contato() {
       <SectionHeader eyebrow="Vamos conversar" title="Contato" />
 
       {profile.available && (
-        <div className="mb-7 flex max-w-[560px] items-center gap-2.5 rounded-xl bg-[#eef7f0] px-4.5 py-3.5 text-sm font-semibold text-[#15803d]">
-          <span className="size-2.5 flex-none rounded-full bg-[#22c55e]" aria-hidden="true" />
-          Disponível para novas oportunidades
+        <div className="mb-7 flex max-w-[560px] items-start gap-2.5 rounded-xl bg-[#eef7f0] px-4.5 py-3.5 text-sm text-[#15803d]">
+          <span className="mt-1.5 size-2.5 flex-none rounded-full bg-[#22c55e]" aria-hidden="true" />
+          <div>
+            <p className="font-semibold">{profile.availabilityLabel}</p>
+            <p>{profile.workPreference}</p>
+          </div>
         </div>
       )}
 
@@ -39,9 +42,7 @@ export function Contato() {
         ))}
       </div>
 
-      <p className="mt-6 max-w-[560px] text-sm text-muted">
-        Prefiro contato por e-mail ou LinkedIn — costumo responder em até 1 dia útil.
-      </p>
+      <p className="mt-6 max-w-[560px] text-sm text-muted">{profile.contactNote}</p>
     </Panel>
   )
 }

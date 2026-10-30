@@ -18,3 +18,10 @@ export const navItems: NavItem[] = [
   { path: '/stack', label: 'Stack', breadcrumb: 'stack', icon: Wrench },
   { path: '/contato', label: 'Contato', breadcrumb: 'contato', icon: Mail },
 ]
+
+/** Atalhos internos exibidos no fim da página inicial */
+export const homeShortcuts = [
+  { to: '/projetos', label: 'Ver projetos' },
+  { to: '/experiencia', label: 'Ver experiência' },
+  { to: '/contato', label: 'Falar comigo' },
+]

@@ -17,21 +17,26 @@ import {
   FileText,
 } from 'lucide-react'
 import type { Highlight, Language, Service, SocialLink, Stat } from '@/types'
+import { monthsOfExperience } from './experience'
 
 export const profile = {
   name: 'Diego Flausino',
   fullName: 'Diego Vinicius Consentino Flausino',
   initials: 'DF',
-  role: 'Desenvolvedor Full Stack Júnior',
-  shortRole: 'Dev Full Stack Júnior',
+  role: 'Desenvolvedor Full Stack',
+  shortRole: 'Dev Full Stack',
   location: 'Cafelândia, SP',
   email: 'diegocflausino@gmail.com',
   phone: '(14) 99775-4810',
   linkedin: 'https://www.linkedin.com/in/diego-flausino/',
   github: 'https://github.com/diegoflausino45',
   githubUser: 'diegoflausino45',
-  resumeUrl: '/curriculo-diego-flausino.pdf',
+  resumeUrl: `${import.meta.env.BASE_URL}curriculo-diego-flausino.pdf`,
   available: true,
+  availabilityLabel: 'Disponível para novas oportunidades',
+  workPreference: 'Remoto ou presencial com mudança de cidade',
+  contactNote: 'Prefiro contato por e-mail ou LinkedIn — costumo responder em até 1 dia útil.',
+  greeting: 'Olá, eu sou o Diego 👋',
   headline:
     'Formado em Análise e Desenvolvimento de Sistemas, desenvolvo aplicações web com React, Next.js, TypeScript, Node.js, Express, Prisma e PostgreSQL — de interfaces responsivas a APIs REST completas. Baseado em Cafelândia, SP.',
   bio: [
@@ -47,10 +52,13 @@ export const socials: SocialLink[] = [
   { label: 'GitHub', href: profile.github, icon: Github },
 ]
 
+/** Anos completos de experiência, calculados a partir dos períodos em experience.ts */
+const yearsInIT = Math.floor(monthsOfExperience() / 12)
+
 export const stats: Stat[] = [
-  { value: '1+', label: 'ano em TI' },
+  { value: `${yearsInIT}+`, label: yearsInIT === 1 ? 'ano em TI' : 'anos em TI' },
   { value: '15+', label: 'tecnologias' },
-  { value: '38', label: 'repositórios no GitHub' },
+  { value: 'ADS', label: 'formado pela FATEC' },
 ]
 
 export const services: Service[] = [
@@ -79,7 +87,7 @@ export const services: Service[] = [
 ]
 
 export const highlights: Highlight[] = [
-  { text: 'Atualmente: Analista de TI Jr. na Ultra Displays (Cafelândia/SP)', icon: Rocket },
+  { text: 'Atualmente: Analista de TI Pleno na Ultra Displays (Cafelândia/SP)', icon: Rocket },
   { text: 'Formado em Análise e Desenvolvimento de Sistemas — FATEC Lins', icon: GraduationCap },
   { text: 'Construindo projetos full-stack com React, Next.js e Node.js', icon: Code },
   { text: 'Inglês intermediário — leio documentação técnica com tranquilidade', icon: Globe },

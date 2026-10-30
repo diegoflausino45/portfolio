@@ -3,14 +3,24 @@ import type { Project } from '@/types'
 import { Card } from './ui'
 
 export function ProjectCard({ project }: { project: Project }) {
-  const { name, description, tech, repoUrl, liveUrl, isPrivate, icon: Icon } = project
+  const { name, description, tech, repoUrl, liveUrl, isPrivate, features, icon: Icon } = project
 
   return (
     <Card interactive className="flex flex-col">
       <Icon className="mb-2 size-6 text-brand" />
 
       <h4 className="mb-1.5 text-base font-bold text-ink">{name}</h4>
-      <p className="mb-3 flex-1 text-sm text-muted">{description}</p>
+      <div className="mb-3 flex-1">
+        <p className="text-sm text-muted">{description}</p>
+
+        {features && features.length > 0 && (
+          <ul className="mt-2.5 list-disc space-y-1 pl-4.5 text-sm text-body">
+            {features.map((feature) => (
+              <li key={feature}>{feature}</li>
+            ))}
+          </ul>
+        )}
+      </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="flex items-center gap-1.5 text-xs text-muted">

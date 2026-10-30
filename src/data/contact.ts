@@ -12,7 +12,7 @@ export const contactItems: ContactItem[] = [
   {
     label: 'Telefone',
     value: profile.phone,
-    href: `tel:+5514997754810`,
+    href: `tel:+55${profile.phone.replace(/\D/g, '')}`,
     icon: Phone,
   },
   {

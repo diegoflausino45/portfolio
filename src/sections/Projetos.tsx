@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import { Panel } from '@/components/Panel'
 import { ProjectCard } from '@/components/ProjectCard'
 import { Card, SectionHeader } from '@/components/ui'
-import { projectGroups } from '@/data/projects'
+import { moreProjectsNote, projectGroups } from '@/data/projects'
 import { profile } from '@/data/profile'
 
 export function Projetos() {
@@ -31,10 +31,7 @@ export function Projetos() {
       ))}
 
       <Card className="flex flex-wrap items-center justify-between gap-2.5 px-5 py-4">
-        <span className="text-sm text-body">
-          Tenho mais de 38 repositórios no GitHub, incluindo desafios de código e projetos de
-          estudo.
-        </span>
+        <span className="text-sm text-body">{moreProjectsNote}</span>
         <a
           href={profile.github}
           target="_blank"

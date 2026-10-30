@@ -56,6 +56,10 @@ export interface Project {
   /** Demo publicada, quando houver */
   liveUrl?: string
   isPrivate?: boolean
+  /** Principais funcionalidades / o que foi construído — exibidas em lista no card */
+  features?: string[]
+  /** Exibe o projeto no card de destaque da página inicial (use em apenas um) */
+  featured?: boolean
   icon: LucideIcon
 }
 
