@@ -1,11 +1,27 @@
 import type { Education, Experience } from '@/types'
 
+const MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
+
+/** Converte "ago/2025" em um índice de mês contínuo (ano * 12 + mês). */
+function monthIndex(value: string): number {
+  const [month, year] = value.split('/')
+  return Number(year) * 12 + MONTHS.indexOf(month)
+}
+
 export const experiences: Experience[] = [
+  {
+    role: 'Analista de TI Pleno',
+    company: 'Ultra Displays',
+    location: 'Cafelândia/SP',
+    period: 'ago/2026 – atual',
+    // Adicione aqui as responsabilidades novas assumidas como Pleno.
+    bullets: [],
+  },
   {
     role: 'Analista de TI Jr.',
     company: 'Ultra Displays',
     location: 'Cafelândia/SP',
-    period: 'ago/2025 – atual',
+    period: 'ago/2025 – jul/2026',
     bullets: [
       'Administração de ambientes Windows Server e Active Directory',
       'Gerenciamento de usuários, permissões e políticas de acesso',
@@ -71,4 +87,26 @@ export const education: Education[] = [
     institution: 'Escola Técnica Estadual (ETEC)',
     period: '2020 – 2021',
   },
+  {
+    course: 'Ensino Médio',
+    institution: 'Escola Técnica Estadual (ETEC)',
+    period: '2019 – 2021',
+  },
 ]
+
+/**
+ * Total de meses trabalhados, somando todos os períodos de `experiences`
+ * ("atual" conta até o mês corrente). Meses sobrepostos contam uma vez só.
+ */
+export function monthsOfExperience(): number {
+  const now = new Date()
+  const months = new Set<number>()
+
+  for (const { period } of experiences) {
+    const [start, end] = period.split('–').map((part) => part.trim())
+    const last = end === 'atual' ? now.getFullYear() * 12 + now.getMonth() : monthIndex(end)
+    for (let m = monthIndex(start); m <= last; m++) months.add(m)
+  }
+
+  return months.size
+}
