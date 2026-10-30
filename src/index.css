@@ -41,7 +41,8 @@
   body {
     font-family: var(--font-sans);
     color: var(--color-body);
-    background: radial-gradient(circle at 20% 15%, #1d4ed8 0%, #0f172a 55%, #0b1120 100%);
+    /* Papel de parede em ondas, estilo macOS; a cor sólida aparece enquanto o SVG carrega */
+    background: var(--color-navy) url('./assets/wallpaper.svg') center / cover no-repeat;
   }
 
   /* Foco visível para navegação por teclado */
