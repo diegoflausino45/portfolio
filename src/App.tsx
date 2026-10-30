@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 
+import { MenuBar } from '@/components/MenuBar'
 import { TitleBar } from '@/components/TitleBar'
 import { NavBar } from '@/components/NavBar'
 import { navItems } from '@/data/navigation'
@@ -27,28 +28,33 @@ export default function App() {
     navItems.find((item) => item.path === location.pathname)?.breadcrumb ?? 'início'
 
   return (
-    <div className="flex h-full items-center justify-center px-[3vw] py-[3vh]">
-      <div className="flex h-[min(780px,94vh)] w-[min(1220px,100%)] flex-col overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-window)]">
-        <TitleBar breadcrumb={breadcrumb} />
-        <NavBar />
+    <div className="flex h-full flex-col">
+      <MenuBar />
 
-        <main
-          ref={contentRef}
-          className="scrollbar-slim min-h-0 flex-1 overflow-y-auto px-6 py-10 md:px-13"
-        >
-          <AnimatePresence mode="wait">
-            <Routes location={location} key={location.pathname}>
-              <Route path="/" element={<Inicio />} />
-              <Route path="/sobre" element={<Sobre />} />
-              <Route path="/formacao" element={<Formacao />} />
-              <Route path="/experiencia" element={<Experiencia />} />
-              <Route path="/projetos" element={<Projetos />} />
-              <Route path="/stack" element={<Stack />} />
-              <Route path="/contato" element={<Contato />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </AnimatePresence>
-        </main>
+      {/* "Área de trabalho": centraliza a janela no espaço abaixo da barra de menu */}
+      <div className="flex min-h-0 flex-1 items-center justify-center px-[3vw] py-[3vh]">
+        <div className="flex h-[min(780px,100%)] w-[min(1220px,100%)] flex-col overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-window)]">
+          <TitleBar breadcrumb={breadcrumb} />
+          <NavBar />
+
+          <main
+            ref={contentRef}
+            className="scrollbar-slim min-h-0 flex-1 overflow-y-auto px-6 py-10 md:px-13"
+          >
+            <AnimatePresence mode="wait">
+              <Routes location={location} key={location.pathname}>
+                <Route path="/" element={<Inicio />} />
+                <Route path="/sobre" element={<Sobre />} />
+                <Route path="/formacao" element={<Formacao />} />
+                <Route path="/experiencia" element={<Experiencia />} />
+                <Route path="/projetos" element={<Projetos />} />
+                <Route path="/stack" element={<Stack />} />
+                <Route path="/contato" element={<Contato />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </AnimatePresence>
+          </main>
+        </div>
       </div>
     </div>
   )

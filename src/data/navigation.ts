@@ -19,6 +19,9 @@ export const navItems: NavItem[] = [
   { path: '/contato', label: 'Contato', breadcrumb: 'contato', icon: Mail },
 ]
 
+/** Itens decorativos da barra de menu (estilo macOS) no topo da página */
+export const menuBarItems = ['Arquivo', 'Editar', 'Visualizar', 'Ir', 'Janela', 'Ajuda']
+
 /** Atalhos internos exibidos no fim da página inicial */
 export const homeShortcuts = [
   { to: '/projetos', label: 'Ver projetos' },
