@@ -9,8 +9,8 @@ export function Contato() {
       <SectionHeader eyebrow="Vamos conversar" title="Contato" />
 
       {profile.available && (
-        <div className="mb-7 flex max-w-[560px] items-start gap-2.5 rounded-xl bg-[#eef7f0] px-4.5 py-3.5 text-sm text-[#15803d]">
-          <span className="mt-1.5 size-2.5 flex-none rounded-full bg-[#22c55e]" aria-hidden="true" />
+        <div className="mb-7 flex max-w-[560px] items-start gap-2.5 rounded-xl bg-success-soft px-4.5 py-3.5 text-sm text-success">
+          <span className="mt-1.5 size-2.5 flex-none rounded-full bg-success-dot" aria-hidden="true" />
           <div>
             <p className="font-semibold">{profile.availabilityLabel}</p>
             <p>{profile.workPreference}</p>
@@ -31,7 +31,7 @@ export function Contato() {
                 href={href}
                 target={href.startsWith('http') ? '_blank' : undefined}
                 rel={href.startsWith('http') ? 'noreferrer noopener' : undefined}
-                className="text-[0.92rem] font-semibold text-ink hover:text-brand hover:underline"
+                className="text-[0.92rem] font-semibold text-ink hover:text-accent hover:underline"
               >
                 {value}
               </a>

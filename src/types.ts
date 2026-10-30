@@ -10,6 +10,29 @@ export interface NavItem {
   icon: LucideIcon
 }
 
+/** O que um item da barra de menu faz; "go:/rota" navega para a seção */
+export type MenuAction =
+  | 'about'
+  | 'terminal'
+  | 'terminal-help'
+  | 'resume'
+  | 'email'
+  | 'copy-email'
+  | 'copy-linkedin'
+  | 'toggle-theme'
+  | `go:${string}`
+
+export interface MenuItem {
+  label: string
+  action: MenuAction
+}
+
+/** Menu da barra superior (estilo macOS); `null` em `items` é um separador */
+export interface MenuBarMenu {
+  label: string
+  items: (MenuItem | null)[]
+}
+
 export interface SocialLink {
   label: string
   href: string

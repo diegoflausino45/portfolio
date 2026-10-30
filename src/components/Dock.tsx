@@ -1,11 +1,45 @@
-import { Fragment } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import { dockGroups } from '@/data/stack'
 import type { DockApp } from '@/types'
 import { cn } from '@/lib/cn'
 
+const HINT_KEY = 'terminal-hint-seen'
+
+/**
+ * Dica "Experimente o terminal" na primeira visita: aparece após 1,5s, some em
+ * ~7s (ou ao abrir o terminal) e não volta mais neste navegador.
+ */
+function useFirstVisitHint() {
+  const [visible, setVisible] = useState(false)
+
+  useEffect(() => {
+    try {
+      if (localStorage.getItem(HINT_KEY)) return
+    } catch {
+      // sem armazenamento: mostra a dica nesta visita mesmo assim
+    }
+    const show = setTimeout(() => {
+      setVisible(true)
+      try {
+        localStorage.setItem(HINT_KEY, '1')
+      } catch {
+        // idem
+      }
+    }, 1500)
+    const hide = setTimeout(() => setVisible(false), 8500)
+    return () => {
+      clearTimeout(show)
+      clearTimeout(hide)
+    }
+  }, [])
+
+  return [visible, () => setVisible(false)] as const
+}
+
 interface DockItemProps {
   app: DockApp
   onOpen: (target: NonNullable<DockApp['opens']>) => void
+  showHint: boolean
 }
 
 /**
@@ -14,7 +48,7 @@ interface DockItemProps {
  * movimento". Apps com `opens` viram botão e abrem a janela correspondente.
  * No celular só aparecem os apps "em uso" (`running`), em tamanho menor.
  */
-function DockItem({ app, onOpen }: DockItemProps) {
+function DockItem({ app, onOpen, showHint }: DockItemProps) {
   const { name, path, background, color, running, opens } = app
   const tileClass = cn(
     'relative flex size-9.5 origin-bottom items-center justify-center rounded-[9px] shadow-[0_2px_4px_rgba(0,0,0,0.35)] md:size-11.5 md:rounded-[11px]',
@@ -37,6 +71,17 @@ function DockItem({ app, onOpen }: DockItemProps) {
         {name}
         {opens && <span className="text-white/60"> · abrir terminal</span>}
       </span>
+
+      {/* Dica da primeira visita, alinhada à direita (o ícone fica na ponta do Dock) */}
+      {opens && showHint && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute right-0 bottom-full z-10 mb-3 rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-white shadow-lg motion-safe:animate-window-open"
+        >
+          Experimente o terminal <span className="font-mono">›_</span>
+          <span className="absolute -bottom-1 right-[15px] size-2 rotate-45 bg-brand md:right-[19px]" />
+        </span>
+      )}
 
       {opens ? (
         <button
@@ -64,6 +109,13 @@ function DockItem({ app, onOpen }: DockItemProps) {
 
 /** Dock no rodapé da página com a stack, separada por grupos. */
 export function Dock({ onOpenTerminal }: { onOpenTerminal: () => void }) {
+  const [hintVisible, hideHint] = useFirstVisitHint()
+
+  function open() {
+    hideHint()
+    onOpenTerminal()
+  }
+
   return (
     <div className="flex flex-none justify-center pb-2 md:pb-2.5">
       <ul
@@ -84,7 +136,7 @@ export function Dock({ onOpenTerminal }: { onOpenTerminal: () => void }) {
               />
             )}
             {group.map((app) => (
-              <DockItem key={app.name} app={app} onOpen={onOpenTerminal} />
+              <DockItem key={app.name} app={app} onOpen={open} showHint={hintVisible} />
             ))}
           </Fragment>
         ))}

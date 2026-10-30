@@ -11,7 +11,7 @@ export function Sobre() {
         <ul className="space-y-3">
           {highlights.map(({ text, icon: Icon }) => (
             <li key={text} className="flex items-start gap-2.5 text-[0.93rem]">
-              <Icon className="mt-1 size-4 flex-none text-brand" aria-hidden="true" />
+              <Icon className="mt-1 size-4 flex-none text-accent" aria-hidden="true" />
               <span>{text}</span>
             </li>
           ))}
@@ -31,9 +31,9 @@ export function Sobre() {
         {softSkills.map(({ text, icon: Icon }) => (
           <div
             key={text}
-            className="flex items-center gap-2.5 rounded-xl bg-surface px-4.5 py-4 text-sm font-medium text-gray-700 transition-transform duration-150 motion-safe:hover:-translate-y-0.5"
+            className="flex items-center gap-2.5 rounded-xl bg-surface px-4.5 py-4 text-sm font-medium text-ink-soft transition-transform duration-150 motion-safe:hover:-translate-y-0.5"
           >
-            <Icon className="size-4 flex-none text-brand" aria-hidden="true" />
+            <Icon className="size-4 flex-none text-accent" aria-hidden="true" />
             {text}
           </div>
         ))}
@@ -43,7 +43,7 @@ export function Sobre() {
       <div className="max-w-md space-y-4">
         {languages.map(({ name, level, proficiency }) => (
           <div key={name}>
-            <div className="mb-1.5 flex justify-between text-sm text-gray-700">
+            <div className="mb-1.5 flex justify-between text-sm text-ink-soft">
               <span>{name}</span>
               <span className="text-muted">{level}</span>
             </div>

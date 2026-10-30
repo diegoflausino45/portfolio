@@ -1,20 +1,16 @@
-import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { navItems } from '@/data/navigation'
 import { profile } from '@/data/profile'
 import { cn } from '@/lib/cn'
-import { AboutDialog } from './AboutDialog'
 import { Avatar } from './Avatar'
 
-export function NavBar() {
-  const [aboutOpen, setAboutOpen] = useState(false)
-
+export function NavBar({ onOpenAbout }: { onOpenAbout: () => void }) {
   return (
     <div className="flex flex-none flex-wrap items-center justify-between gap-5 border-b border-line bg-surface px-6 py-3">
       {/* Perfil: abre a janela "Sobre o Diego" */}
       <button
         type="button"
-        onClick={() => setAboutOpen(true)}
+        onClick={onOpenAbout}
         aria-haspopup="dialog"
         title={`Sobre ${profile.name}`}
         className="-m-1.5 flex flex-none items-center gap-3 rounded-xl p-1.5 text-left transition-colors hover:bg-brand-soft"
@@ -25,7 +21,6 @@ export function NavBar() {
           <span className="hidden text-xs text-muted sm:block">{profile.shortRole}</span>
         </span>
       </button>
-      <AboutDialog open={aboutOpen} onClose={() => setAboutOpen(false)} />
 
       <nav aria-label="Seções do portfólio" className="scrollbar-slim flex gap-1 overflow-x-auto">
         {navItems.map(({ path, label, icon: Icon }) => (

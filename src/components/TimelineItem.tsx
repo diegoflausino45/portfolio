@@ -46,7 +46,7 @@ export function TimelineItem({ period, title, subtitle, bullets, skills }: Timel
 
       <div>
         <h4 className="text-base font-bold text-ink">{title}</h4>
-        <p className="mb-2 text-sm font-bold text-brand">{subtitle}</p>
+        <p className="mb-2 text-sm font-bold text-accent">{subtitle}</p>
         <RoleDetails bullets={bullets} skills={skills} />
       </div>
     </article>
@@ -74,7 +74,7 @@ export function CompanyTimelineItem({ period, company, location, roles }: Compan
       <div>
         <p className="mb-2 text-sm text-muted">{period}</p>
         <h4 className="text-base font-bold text-ink">{company}</h4>
-        <p className="text-sm font-bold text-brand">{location}</p>
+        <p className="text-sm font-bold text-accent">{location}</p>
       </div>
 
       <div>
@@ -82,7 +82,7 @@ export function CompanyTimelineItem({ period, company, location, roles }: Compan
           {roles.map((item, index) => (
             <li key={item.period} className="relative pb-5 pl-7 last:pb-0">
               <span
-                className="absolute top-1 left-0 size-3 rounded-full border-2 border-brand bg-white"
+                className="absolute top-1 left-0 size-3 rounded-full border-2 border-brand bg-window"
                 aria-hidden="true"
               />
               {index < roles.length - 1 && (

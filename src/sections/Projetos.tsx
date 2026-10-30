@@ -36,7 +36,7 @@ export function Projetos() {
           href={profile.github}
           target="_blank"
           rel="noreferrer noopener"
-          className="inline-flex items-center gap-1.5 text-sm font-bold text-brand hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-bold text-accent hover:underline"
         >
           Ver todos
           <ArrowRight className="size-3.5" />

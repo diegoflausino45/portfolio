@@ -1,13 +1,17 @@
-import { useEffect, useRef, useState } from 'react'
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 
+import { AboutDialog } from '@/components/AboutDialog'
 import { Dock } from '@/components/Dock'
 import { MenuBar } from '@/components/MenuBar'
 import { TitleBar } from '@/components/TitleBar'
 import { NavBar } from '@/components/NavBar'
-import { Terminal } from '@/components/Terminal'
 import { navItems } from '@/data/navigation'
+import { profile } from '@/data/profile'
+import { copyText } from '@/lib/clipboard'
+import { useTheme } from '@/lib/theme'
+import type { MenuAction } from '@/types'
 
 import { Inicio } from '@/sections/Inicio'
 import { Sobre } from '@/sections/Sobre'
@@ -17,28 +21,89 @@ import { Projetos } from '@/sections/Projetos'
 import { Stack } from '@/sections/Stack'
 import { Contato } from '@/sections/Contato'
 
+// O terminal só é baixado na primeira vez que alguém o abre
+const Terminal = lazy(() => import('@/components/Terminal').then((module) => ({ default: module.Terminal })))
+
 export default function App() {
   const location = useLocation()
+  const navigate = useNavigate()
   const contentRef = useRef<HTMLElement>(null)
-  const [terminalOpen, setTerminalOpen] = useState(false)
+  const { theme, toggleTheme } = useTheme()
+
+  const [aboutOpen, setAboutOpen] = useState(false)
+  const [terminal, setTerminal] = useState({ loaded: false, open: false, command: undefined as string | undefined })
+  const [notice, setNotice] = useState<string | null>(null)
 
   // Cada troca de seção volta o scroll interno para o topo.
   useEffect(() => {
     contentRef.current?.scrollTo({ top: 0 })
   }, [location.pathname])
 
+  // Aviso (ex: "E-mail copiado") some sozinho
+  useEffect(() => {
+    if (!notice) return
+    const id = setTimeout(() => setNotice(null), 2500)
+    return () => clearTimeout(id)
+  }, [notice])
+
   const breadcrumb =
     navItems.find((item) => item.path === location.pathname)?.breadcrumb ?? 'início'
 
+  const openTerminal = (command?: string) => setTerminal({ loaded: true, open: true, command })
+
+  function copy(text: string, what: string) {
+    copyText(text)
+      .then(() => setNotice(`${what} copiado`))
+      .catch(() => setNotice('Não foi possível copiar'))
+  }
+
+  /** Ações dos menus da barra superior */
+  function handleMenuAction(action: MenuAction) {
+    if (action.startsWith('go:')) {
+      navigate(action.slice(3))
+      return
+    }
+    switch (action) {
+      case 'about':
+        setAboutOpen(true)
+        break
+      case 'terminal':
+        openTerminal()
+        break
+      case 'terminal-help':
+        openTerminal('help')
+        break
+      case 'resume': {
+        const link = document.createElement('a')
+        link.href = profile.resumeUrl
+        link.download = ''
+        link.click()
+        break
+      }
+      case 'email':
+        window.location.href = `mailto:${profile.email}`
+        break
+      case 'copy-email':
+        copy(profile.email, 'E-mail')
+        break
+      case 'copy-linkedin':
+        copy(profile.linkedin, 'Link do LinkedIn')
+        break
+      case 'toggle-theme':
+        toggleTheme()
+        break
+    }
+  }
+
   return (
     <div className="flex h-full flex-col">
-      <MenuBar />
+      <MenuBar theme={theme} onToggleTheme={toggleTheme} onAction={handleMenuAction} />
 
       {/* "Área de trabalho": centraliza a janela no espaço abaixo da barra de menu */}
       <div className="flex min-h-0 flex-1 items-center justify-center px-[3vw] py-[3vh]">
-        <div className="flex h-[min(780px,100%)] w-[min(1220px,100%)] flex-col overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-window)]">
+        <div className="flex h-[min(780px,100%)] w-[min(1220px,100%)] flex-col overflow-hidden rounded-2xl bg-window shadow-[var(--shadow-window)]">
           <TitleBar breadcrumb={breadcrumb} />
-          <NavBar />
+          <NavBar onOpenAbout={() => setAboutOpen(true)} />
 
           <main
             ref={contentRef}
@@ -60,8 +125,28 @@ export default function App() {
         </div>
       </div>
 
-      <Dock onOpenTerminal={() => setTerminalOpen(true)} />
-      <Terminal open={terminalOpen} onClose={() => setTerminalOpen(false)} />
+      <Dock onOpenTerminal={() => openTerminal()} />
+
+      <AboutDialog open={aboutOpen} onClose={() => setAboutOpen(false)} />
+      {terminal.loaded && (
+        <Suspense fallback={null}>
+          <Terminal
+            open={terminal.open}
+            command={terminal.command}
+            onCommandRun={() => setTerminal((current) => ({ ...current, command: undefined }))}
+            onClose={() => setTerminal((current) => ({ ...current, open: false }))}
+          />
+        </Suspense>
+      )}
+
+      {/* Notificação estilo macOS no canto (anunciada por leitores de tela) */}
+      <div role="status" aria-live="polite" className="pointer-events-none fixed top-9 right-3 z-50">
+        {notice && (
+          <p className="rounded-xl border border-black/10 bg-white/95 px-4 py-2.5 text-sm font-medium text-[#1d1d1f] shadow-xl motion-safe:animate-window-open dark:border-white/10 dark:bg-[#2a2b30]/95 dark:text-[#f5f5f7]">
+            {notice}
+          </p>
+        )}
+      </div>
     </div>
   )
 }

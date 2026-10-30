@@ -6,6 +6,9 @@ import { complete, runCommand } from './terminalCommands'
 interface TerminalProps {
   open: boolean
   onClose: () => void
+  /** Comando para executar ao abrir (ex: "help", vindo do menu Ajuda) */
+  command?: string
+  onCommandRun?: () => void
 }
 
 /** Uma linha digitada (com o prompt) e/ou o que ela imprimiu */
@@ -34,7 +37,7 @@ function Prompt() {
  * É um <dialog> modal (Esc fecha) com prompt de verdade: histórico (↑/↓),
  * autocompletar (Tab), Ctrl+L para limpar e Ctrl+C para cancelar a linha.
  */
-export function Terminal({ open, onClose }: TerminalProps) {
+export function Terminal({ open, onClose, command, onCommandRun }: TerminalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const bodyRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -60,6 +63,15 @@ export function Terminal({ open, onClose }: TerminalProps) {
     }
     if (!open && dialog.open) dialog.close()
   }, [open])
+
+  // Comando pedido de fora (menu Ajuda): roda uma vez assim que a janela abre.
+  // `onCommandRun` limpa o pedido no App, então o efeito não repete.
+  useEffect(() => {
+    if (open && command) {
+      submit(command)
+      onCommandRun?.()
+    }
+  }, [open, command])
 
   // Mantém a última linha à vista, como num terminal
   useEffect(() => {

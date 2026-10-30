@@ -7,7 +7,7 @@ export function ProjectCard({ project }: { project: Project }) {
 
   return (
     <Card interactive className="flex flex-col">
-      <Icon className="mb-2 size-6 text-brand" />
+      <Icon className="mb-2 size-6 text-accent" />
 
       <h4 className="mb-1.5 text-base font-bold text-ink">{name}</h4>
       <div className="mb-3 flex-1">
@@ -34,7 +34,7 @@ export function ProjectCard({ project }: { project: Project }) {
               href={liveUrl}
               target="_blank"
               rel="noreferrer noopener"
-              className="flex items-center gap-1 text-xs font-bold text-brand hover:underline"
+              className="flex items-center gap-1 text-xs font-bold text-accent hover:underline"
             >
               <ExternalLink className="size-3.5" />
               Demo
@@ -45,7 +45,7 @@ export function ProjectCard({ project }: { project: Project }) {
               href={repoUrl}
               target="_blank"
               rel="noreferrer noopener"
-              className="flex items-center gap-1 text-xs font-bold text-brand hover:underline"
+              className="flex items-center gap-1 text-xs font-bold text-accent hover:underline"
             >
               <Github className="size-3.5" />
               GitHub

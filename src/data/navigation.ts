@@ -7,7 +7,7 @@ import {
   User,
   Wrench,
 } from 'lucide-react'
-import type { NavItem } from '@/types'
+import type { MenuBarMenu, NavItem } from '@/types'
 
 export const navItems: NavItem[] = [
   { path: '/', label: 'Início', breadcrumb: 'início', icon: Home },
@@ -19,8 +19,51 @@ export const navItems: NavItem[] = [
   { path: '/contato', label: 'Contato', breadcrumb: 'contato', icon: Mail },
 ]
 
-/** Itens decorativos da barra de menu (estilo macOS) no topo da página */
-export const menuBarItems = ['Arquivo', 'Editar', 'Visualizar', 'Ir', 'Janela', 'Ajuda']
+/**
+ * Menu do "app" (o nome em negrito na barra, como no macOS). É o único que aparece
+ * no celular, então reúne os atalhos principais. "Modo escuro" mostra um ✓ quando ativo.
+ */
+export const appMenu: MenuBarMenu = {
+  label: 'Diego',
+  items: [
+    { label: 'Sobre o Diego', action: 'about' },
+    null,
+    { label: 'Abrir terminal', action: 'terminal' },
+    { label: 'Baixar currículo (PDF)', action: 'resume' },
+    null,
+    { label: 'Modo escuro', action: 'toggle-theme' },
+  ],
+}
+
+/** Demais menus da barra (só a partir de telas médias) */
+export const menuBarMenus: MenuBarMenu[] = [
+  {
+    label: 'Arquivo',
+    items: [
+      { label: 'Baixar currículo (PDF)', action: 'resume' },
+      { label: 'Enviar e-mail…', action: 'email' },
+      null,
+      { label: 'Novo terminal', action: 'terminal' },
+    ],
+  },
+  {
+    label: 'Editar',
+    items: [
+      { label: 'Copiar e-mail', action: 'copy-email' },
+      { label: 'Copiar link do LinkedIn', action: 'copy-linkedin' },
+    ],
+  },
+  { label: 'Visualizar', items: [{ label: 'Modo escuro', action: 'toggle-theme' }] },
+  { label: 'Ir', items: navItems.map(({ label, path }) => ({ label, action: `go:${path}` as const })) },
+  {
+    label: 'Janela',
+    items: [
+      { label: 'Terminal', action: 'terminal' },
+      { label: 'Sobre o Diego', action: 'about' },
+    ],
+  },
+  { label: 'Ajuda', items: [{ label: 'Comandos do terminal', action: 'terminal-help' }] },
+]
 
 /** Atalhos internos exibidos no fim da página inicial */
 export const homeShortcuts = [

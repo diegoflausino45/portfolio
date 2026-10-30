@@ -46,6 +46,15 @@ correctness check available (it runs `tsc -b` before bundling, so type errors fa
   block of `src/index.css` (Tailwind v4 CSS-first theming) — e.g. changing `--color-brand`
   propagates through buttons, links, icons, and highlights sitewide. There is no JS/TS theme
   config to edit.
+- **Dark mode**: a `.dark` class on `<html>` (set before first paint by an inline script in
+  `index.html`, toggled by `src/lib/theme.ts`) redefines the same tokens in `src/index.css`.
+  So inside the app window, use tokens (`bg-window`, `bg-surface`, `text-ink`, `text-body`…)
+  instead of hardcoded colors. Brand color has two roles: `bg-brand` for fills that carry white
+  text, `text-accent` for brand-colored text/icons (lighter in dark mode for contrast). The
+  macOS chrome (menu bar, dock, terminal) sits on the wallpaper and uses fixed colors.
+- **macOS shell**: `App.tsx` owns the shell state — `MenuBar` (functional menus; labels in
+  `src/data/navigation.ts`), the About dialog, the lazily loaded `Terminal` (commands in
+  `terminalCommands.tsx`, content in `src/data/terminal.ts`) and the `Dock`.
 - **Accessibility conventions already in place**: visible focus outlines, `aria-label` on
   external links, `role="meter"` on language proficiency bars, and respect for reduced-motion.
   Preserve these when touching related components.

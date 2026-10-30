@@ -18,6 +18,7 @@ import {
 } from 'lucide-react'
 import type { AboutSpec, Highlight, Language, Service, SocialLink, Stat } from '@/types'
 import { experiences, monthsOfExperience } from './experience'
+import { stackGroups } from './stack'
 
 export const profile = {
   name: 'Diego Flausino',
@@ -63,9 +64,13 @@ export const socials: SocialLink[] = [
 /** Anos completos de experiência, calculados a partir dos períodos em experience.ts */
 const yearsInIT = Math.floor(monthsOfExperience() / 12)
 
+/** Tecnologias da página Stack, arredondadas para baixo de 5 em 5 (ex: 31 → "30+") */
+const techCount = new Set(stackGroups.flatMap((group) => group.items)).size
+const techRounded = Math.max(5, Math.floor(techCount / 5) * 5)
+
 export const stats: Stat[] = [
   { value: `${yearsInIT}+`, label: yearsInIT === 1 ? 'ano em TI' : 'anos em TI' },
-  { value: '15+', label: 'tecnologias' },
+  { value: `${techRounded}+`, label: 'tecnologias' },
   { value: 'ADS', label: 'formado pela FATEC' },
 ]
 

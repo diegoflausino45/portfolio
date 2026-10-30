@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, Download, Github, Mail } from 'lucide-react'
 
-import photo from '@/assets/foto-perfil.webp'
+// Versão recortada (fundo transparente), para combinar com o modo claro e o escuro
+import photo from '@/assets/foto-perfil-recorte.webp'
 
 import { Panel } from '@/components/Panel'
 import { ProjectCard } from '@/components/ProjectCard'
@@ -10,7 +11,7 @@ import { homeShortcuts } from '@/data/navigation'
 import { featuredProject } from '@/data/projects'
 import { profile, services, stats } from '@/data/profile'
 
-/** Foto de perfil (640px em WebP — mantenha a imagem leve ao trocá-la). */
+/** Foto de perfil (640px em WebP com transparência — mantenha a imagem leve ao trocá-la). */
 function ProfilePhoto() {
   return (
     <div className="flex items-center justify-center">
@@ -32,7 +33,7 @@ export function Inicio() {
       <div className="flex w-full flex-col items-start justify-between gap-8 md:flex-row md:items-center">
         <div className="max-w-[560px]">
           <h1 className="mb-1.5 text-4xl font-black text-ink">{profile.greeting}</h1>
-          <p className="mb-4 text-lg font-bold text-brand">{profile.role}</p>
+          <p className="mb-4 text-lg font-bold text-accent">{profile.role}</p>
           <p className="mb-6 text-body">{profile.headline}</p>
 
           <div className="flex flex-wrap gap-3.5">
@@ -51,7 +52,7 @@ export function Inicio() {
           <div className="mt-9 grid grid-cols-1 gap-4 sm:grid-cols-3">
             {stats.map(({ value, label }) => (
               <Card key={label} className="text-center">
-                <strong className="block text-2xl text-brand">{value}</strong>
+                <strong className="block text-2xl text-accent">{value}</strong>
                 <span className="text-xs text-muted">{label}</span>
               </Card>
             ))}
@@ -68,7 +69,7 @@ export function Inicio() {
             <ProjectCard project={featuredProject} />
             <Link
               to="/projetos"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-brand hover:underline"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-accent hover:underline"
             >
               Ver todos os projetos
               <ArrowRight className="size-3.5" />
@@ -81,7 +82,7 @@ export function Inicio() {
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {services.map(({ title, description, icon: Icon }) => (
           <Card key={title} interactive className="p-6">
-            <Icon className="mb-2.5 size-6 text-brand" aria-hidden="true" />
+            <Icon className="mb-2.5 size-6 text-accent" aria-hidden="true" />
             <h4 className="mb-1.5 text-base font-bold text-ink">{title}</h4>
             <p className="text-sm text-muted">{description}</p>
           </Card>
@@ -94,7 +95,7 @@ export function Inicio() {
           <Link
             key={to}
             to={to}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#e5e9f0] bg-white px-4.5 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:border-brand hover:text-brand"
+            className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-window px-4.5 py-2.5 text-sm font-medium text-ink-soft transition-colors hover:border-brand hover:text-accent"
           >
             {label}
             <ArrowRight className="size-3.5" />

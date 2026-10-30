@@ -34,7 +34,7 @@ export function TitleBar({ breadcrumb }: TitleBarProps) {
             rel="noreferrer noopener"
             title={`${label} — abre em nova aba`}
             aria-label={`${label} — abre em nova aba`}
-            className="text-muted transition-colors hover:text-brand"
+            className="text-muted transition-colors hover:text-accent"
           >
             <Icon className="size-4" />
           </a>

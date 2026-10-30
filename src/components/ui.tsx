@@ -14,7 +14,7 @@ interface SectionHeaderProps {
 export function SectionHeader({ eyebrow, title, description }: SectionHeaderProps) {
   return (
     <header className="mb-6">
-      <p className="mb-2 text-sm font-bold tracking-wide text-brand uppercase">{eyebrow}</p>
+      <p className="mb-2 text-sm font-bold tracking-wide text-accent uppercase">{eyebrow}</p>
       <h2 className="text-3xl font-black text-ink">{title}</h2>
       {description && <p className="mt-3 max-w-2xl text-body">{description}</p>}
     </header>
@@ -66,8 +66,8 @@ export function Chip({ children, variant = 'default' }: ChipProps) {
       className={cn(
         'rounded-full',
         variant === 'brand'
-          ? 'bg-brand-soft px-2.5 py-1 text-xs font-semibold text-brand'
-          : 'bg-surface px-4 py-2 text-sm font-medium text-gray-700',
+          ? 'bg-brand-soft px-2.5 py-1 text-xs font-semibold text-accent'
+          : 'bg-surface px-4 py-2 text-sm font-medium text-ink-soft',
       )}
     >
       {children}
@@ -105,7 +105,7 @@ export function ActionLink({
         'inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-all duration-150 motion-safe:hover:-translate-y-0.5',
         variant === 'primary'
           ? 'bg-brand text-white hover:shadow-[var(--shadow-cta)] hover:brightness-105'
-          : 'bg-brand-soft text-brand hover:bg-[#e2e9f3]',
+          : 'bg-brand-soft text-accent hover:bg-brand-soft-hover',
       )}
     >
       {Icon && <Icon className="size-4" />}
