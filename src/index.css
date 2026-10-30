@@ -23,6 +23,16 @@
   --shadow-window: 0 40px 80px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06);
   --shadow-card: 0 10px 22px rgba(15, 23, 42, 0.08);
   --shadow-cta: 0 8px 18px rgba(37, 99, 235, 0.28);
+
+  /* Abertura de janela estilo macOS (janela "Sobre o Diego") */
+  --animate-window-open: window-open 0.18s ease-out;
+
+  @keyframes window-open {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
 }
 
 @layer base {
@@ -54,13 +64,9 @@
 }
 
 @layer utilities {
-  /* Gradiente do avatar (iniciais) */
+  /* Fundo azul-claro atrás da foto do avatar */
   .avatar-gradient {
-    background: radial-gradient(
-      circle at 35% 30%,
-      var(--color-brand-light),
-      var(--color-navy) 80%
-    );
+    background: radial-gradient(circle at 35% 30%, #93c5fd, var(--color-brand) 80%);
   }
 
   /* Scrollbar discreta dentro da janela */

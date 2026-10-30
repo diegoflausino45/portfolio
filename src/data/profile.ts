@@ -16,13 +16,12 @@ import {
   FolderKanban,
   FileText,
 } from 'lucide-react'
-import type { Highlight, Language, Service, SocialLink, Stat } from '@/types'
-import { monthsOfExperience } from './experience'
+import type { AboutSpec, Highlight, Language, Service, SocialLink, Stat } from '@/types'
+import { experiences, monthsOfExperience } from './experience'
 
 export const profile = {
   name: 'Diego Flausino',
   fullName: 'Diego Vinicius Consentino Flausino',
-  initials: 'DF',
   role: 'Desenvolvedor Full Stack',
   shortRole: 'Dev Full Stack',
   location: 'Cafelândia, SP',
@@ -46,6 +45,15 @@ export const profile = {
   ],
   hobbies: 'Gosto de jogar xadrez, futebol, videogame e assistir a filmes nas horas vagas.',
 } as const
+
+/** Ficha da janela "Sobre o Diego" (estilo "Sobre este Mac"), aberta ao clicar no perfil */
+export const aboutSpecs: AboutSpec[] = [
+  { label: 'Cargo', value: `${experiences[0].role} · ${experiences[0].company}` },
+  { label: 'Stack', value: 'React · TypeScript · Node.js · PostgreSQL' },
+  { label: 'Infra', value: 'Windows Server · AD · Redes · PowerShell' },
+  { label: 'Formação', value: 'ADS · FATEC Lins' },
+  { label: 'Local', value: `${profile.location} · remoto ou mudança` },
+]
 
 export const socials: SocialLink[] = [
   { label: 'LinkedIn', href: profile.linkedin, icon: Linkedin },

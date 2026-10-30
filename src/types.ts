@@ -16,6 +16,12 @@ export interface SocialLink {
   icon: LucideIcon
 }
 
+/** Linha da ficha na janela "Sobre o Diego" */
+export interface AboutSpec {
+  label: string
+  value: string
+}
+
 export interface Stat {
   value: string
   label: string
