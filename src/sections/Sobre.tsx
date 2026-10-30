@@ -31,7 +31,7 @@ export function Sobre() {
         {softSkills.map(({ text, icon: Icon }) => (
           <div
             key={text}
-            className="flex items-center gap-2.5 rounded-xl bg-surface px-4.5 py-4 text-sm font-medium text-gray-700 transition-transform duration-150 hover:-translate-y-0.5"
+            className="flex items-center gap-2.5 rounded-xl bg-surface px-4.5 py-4 text-sm font-medium text-gray-700 transition-transform duration-150 motion-safe:hover:-translate-y-0.5"
           >
             <Icon className="size-4 flex-none text-brand" aria-hidden="true" />
             {text}

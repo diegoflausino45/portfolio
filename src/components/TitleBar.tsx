@@ -13,16 +13,19 @@ const dots = [
 
 export function TitleBar({ breadcrumb }: TitleBarProps) {
   return (
-    <div className="flex h-[46px] flex-none items-center justify-between border-b border-line-strong bg-brand-soft px-4">
-      <div className="flex gap-2" aria-hidden="true">
+    <div className="flex h-[46px] flex-none items-center justify-between gap-3 border-b border-line-strong bg-brand-soft px-4">
+      <div className="flex flex-none gap-2" aria-hidden="true">
         {dots.map((dot) => (
           <span key={dot.key} className={`inline-block size-3 rounded-full ${dot.color}`} />
         ))}
       </div>
 
-      <p className="text-sm font-medium text-muted">diego-flausino — {breadcrumb}</p>
+      <p className="min-w-0 truncate text-sm font-medium text-muted">
+        <span className="hidden sm:inline">diego-flausino — </span>
+        {breadcrumb}
+      </p>
 
-      <div className="flex gap-3.5">
+      <div className="flex flex-none gap-3.5">
         {socials.map(({ label, href, icon: Icon }) => (
           <a
             key={label}

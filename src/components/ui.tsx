@@ -43,7 +43,7 @@ export function Card({ children, className, interactive = false }: CardProps) {
     <div
       className={cn(
         'rounded-xl bg-surface p-5 transition-all duration-150',
-        interactive && 'hover:-translate-y-[3px] hover:shadow-[var(--shadow-card)]',
+        interactive && 'hover:shadow-[var(--shadow-card)] motion-safe:hover:-translate-y-[3px]',
         className,
       )}
     >
@@ -102,7 +102,7 @@ export function ActionLink({
       target={external ? '_blank' : undefined}
       rel={external ? 'noreferrer noopener' : undefined}
       className={cn(
-        'inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-all duration-150 hover:-translate-y-0.5',
+        'inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-all duration-150 motion-safe:hover:-translate-y-0.5',
         variant === 'primary'
           ? 'bg-brand text-white hover:shadow-[var(--shadow-cta)] hover:brightness-105'
           : 'bg-brand-soft text-brand hover:bg-[#e2e9f3]',
