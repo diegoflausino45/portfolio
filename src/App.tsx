@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 
+import { Dock } from '@/components/Dock'
 import { MenuBar } from '@/components/MenuBar'
 import { TitleBar } from '@/components/TitleBar'
 import { NavBar } from '@/components/NavBar'
@@ -56,6 +57,8 @@ export default function App() {
           </main>
         </div>
       </div>
+
+      <Dock />
     </div>
   )
 }

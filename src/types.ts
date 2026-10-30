@@ -74,6 +74,19 @@ export interface StackGroup {
   items: string[]
 }
 
+/** Ícone de tecnologia no Dock (estilo macOS) no rodapé da página */
+export interface DockApp {
+  name: string
+  /** `d` de um path SVG em viewBox 24x24 (Simple Icons ou desenho próprio) */
+  path: string
+  /** Fundo do "ícone de app" */
+  background: string
+  /** Cor do logo */
+  color: string
+  /** Mostra a bolinha de "app aberto": tecnologias do dia a dia */
+  running?: boolean
+}
+
 export interface Language {
   name: string
   level: string
