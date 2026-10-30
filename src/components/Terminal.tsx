@@ -54,7 +54,9 @@ export function Terminal({ open, onClose }: TerminalProps) {
     if (!dialog) return
     if (open && !dialog.open) {
       dialog.showModal()
-      inputRef.current?.focus()
+      // Em telas de toque, focar abriria o teclado virtual por cima do conteúdo;
+      // lá o prompt é focado quando a pessoa toca na tela do terminal.
+      if (!window.matchMedia('(pointer: coarse)').matches) inputRef.current?.focus()
     }
     if (!open && dialog.open) dialog.close()
   }, [open])
@@ -172,7 +174,8 @@ export function Terminal({ open, onClose }: TerminalProps) {
             autoComplete="off"
             autoCapitalize="off"
             spellCheck={false}
-            className="min-w-0 flex-1 bg-transparent text-[#e6edf3] caret-[#7ee787] outline-none"
+            // 16px no celular: abaixo disso o Safari do iPhone dá zoom ao focar o campo
+            className="min-w-0 flex-1 bg-transparent text-base text-[#e6edf3] caret-[#7ee787] outline-none md:text-[13px]"
           />
         </div>
       </div>

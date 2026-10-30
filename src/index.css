@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* Só em dispositivos com hover de verdade (mouse); no toque o hover fica "preso" */
+@custom-variant can-hover (@media (hover: hover));
+
 /* ---------------------------------------------------------------
    Design tokens (Tailwind v4 — CSS first)
    Geram utilitários automaticamente: bg-brand, text-ink, border-line...
