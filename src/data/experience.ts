@@ -3,7 +3,7 @@ import type { Education, Experience } from '@/types'
 const MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
 
 /** Converte "ago/2025" em um índice de mês contínuo (ano * 12 + mês). */
-function monthIndex(value: string): number {
+export function monthIndex(value: string): number {
   const [month, year] = value.split('/')
   return Number(year) * 12 + MONTHS.indexOf(month)
 }

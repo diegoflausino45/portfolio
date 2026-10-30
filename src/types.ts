@@ -80,6 +80,23 @@ export interface StackGroup {
   items: string[]
 }
 
+/** Etapa da carreira exibida como commit no `git log` do terminal */
+export interface CareerCommit {
+  hash: string
+  /** Prefixo estilo conventional commits: "feat" para cargos, "docs" para formação */
+  type: 'feat' | 'docs'
+  message: string
+  date: string
+  /** Etapa atual — recebe "(HEAD -> main, tag: atual)" */
+  head?: boolean
+}
+
+/** Linha do `help` do terminal */
+export interface TerminalHelpEntry {
+  command: string
+  description: string
+}
+
 /** Ícone de tecnologia no Dock (estilo macOS) no rodapé da página */
 export interface DockApp {
   name: string
@@ -91,6 +108,8 @@ export interface DockApp {
   color: string
   /** Mostra a bolinha de "app aberto": tecnologias do dia a dia */
   running?: boolean
+  /** Ícone clicável: abre uma janela do site (hoje, só o terminal) */
+  opens?: 'terminal'
 }
 
 export interface Language {

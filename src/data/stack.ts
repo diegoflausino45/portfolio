@@ -42,7 +42,7 @@ export const dockGroups: DockApp[][] = [
   ],
   [
     { name: 'Windows Server', path: WINDOWS_PATH, background: '#0078D4', color: '#ffffff', running: true },
-    { name: 'PowerShell', path: POWERSHELL_PATH, background: '#012456', color: '#ffffff', running: true },
+    { name: 'PowerShell', path: POWERSHELL_PATH, background: '#012456', color: '#ffffff', running: true, opens: 'terminal' },
   ],
 ]
 

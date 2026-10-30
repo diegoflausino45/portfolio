@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 
@@ -6,6 +6,7 @@ import { Dock } from '@/components/Dock'
 import { MenuBar } from '@/components/MenuBar'
 import { TitleBar } from '@/components/TitleBar'
 import { NavBar } from '@/components/NavBar'
+import { Terminal } from '@/components/Terminal'
 import { navItems } from '@/data/navigation'
 
 import { Inicio } from '@/sections/Inicio'
@@ -19,6 +20,7 @@ import { Contato } from '@/sections/Contato'
 export default function App() {
   const location = useLocation()
   const contentRef = useRef<HTMLElement>(null)
+  const [terminalOpen, setTerminalOpen] = useState(false)
 
   // Cada troca de seção volta o scroll interno para o topo.
   useEffect(() => {
@@ -58,7 +60,8 @@ export default function App() {
         </div>
       </div>
 
-      <Dock />
+      <Dock onOpenTerminal={() => setTerminalOpen(true)} />
+      <Terminal open={terminalOpen} onClose={() => setTerminalOpen(false)} />
     </div>
   )
 }
