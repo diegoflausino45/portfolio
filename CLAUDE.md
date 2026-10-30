@@ -8,8 +8,7 @@ Personal portfolio site for Diego Flausino, built as an app-window UI inside the
 page itself never scrolls, only the content area within the window, and navigation happens
 exclusively through the horizontal tab menu (`NavBar`). Content is in Portuguese.
 
-Note the repo layout: the actual Vite project lives in the nested `portfolio/` subdirectory
-(i.e. `<repo-root>/portfolio/`), not at the repo root. Run all commands from there.
+The Vite project lives at the repo root; run all commands from there.
 
 ## Commands
 
