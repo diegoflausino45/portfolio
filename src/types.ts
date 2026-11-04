@@ -90,6 +90,15 @@ export interface Project {
   /** Exibe o projeto no card de destaque da página inicial (use em apenas um) */
   featured?: boolean
   icon: LucideIcon
+  cover: ProjectCover
+}
+
+/** Capa do card de projeto: uma janela estilo macOS sobre um fundo em degradê */
+export interface ProjectCover {
+  /** Print da tela (de `src/assets/projetos/`). Sem print, a janela mostra o ícone do projeto */
+  image?: string
+  /** Cores do degradê de fundo, do canto superior esquerdo ao inferior direito */
+  colors: [string, string]
 }
 
 export interface ProjectGroup {

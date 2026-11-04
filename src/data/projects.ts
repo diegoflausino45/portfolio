@@ -1,6 +1,9 @@
 import { AppWindow, Coins, Dog, FileText, Link, Monitor } from 'lucide-react'
 import type { ProjectGroup } from '@/types'
 
+import crudCover from '@/assets/projetos/crud.webp'
+import portfolioCover from '@/assets/projetos/portfolio.webp'
+
 /** Texto do card final que leva ao GitHub */
 export const moreProjectsNote =
   'No meu GitHub também estão projetos de estudo e desafios de código.'
@@ -9,6 +12,9 @@ export const moreProjectsNote =
  * Projetos privados: detalhe em `features` o que você construiu e em `tech` a stack
  * real (ex: ['Next.js', 'Node.js', 'Express', 'Prisma', 'PostgreSQL', 'JWT']).
  * Quem avalia não consegue abrir o código, então a descrição é a única prova.
+ *
+ * Capas: salve o print em `src/assets/projetos/` (WebP, ~800px de largura), importe-o
+ * aqui e passe em `cover.image`. Sem print, a capa mostra o ícone sobre o degradê.
  */
 export const projectGroups: ProjectGroup[] = [
   {
@@ -22,6 +28,7 @@ export const projectGroups: ProjectGroup[] = [
         repoUrl: 'https://github.com/diegoflausino45/CRUD-Simples-com-React',
         liveUrl: 'https://crud-simples-com-react.vercel.app',
         icon: FileText,
+        cover: { image: crudCover, colors: ['#34d399', '#047857'] },
       },
       {
         name: 'Este portfólio',
@@ -34,6 +41,7 @@ export const projectGroups: ProjectGroup[] = [
           'Acessibilidade: foco visível e redução de movimento',
         ],
         icon: AppWindow,
+        cover: { image: portfolioCover, colors: ['#3b82f6', '#6d28d9'] },
       },
     ],
   },
@@ -48,6 +56,7 @@ export const projectGroups: ProjectGroup[] = [
         isPrivate: true,
         featured: true,
         icon: Monitor,
+        cover: { colors: ['#60a5fa', '#1e40af'] },
       },
       {
         name: 'PetShop',
@@ -55,6 +64,7 @@ export const projectGroups: ProjectGroup[] = [
         tech: ['TypeScript'],
         isPrivate: true,
         icon: Dog,
+        cover: { colors: ['#fdba74', '#ea580c'] },
       },
       {
         name: 'DevLink',
@@ -62,6 +72,7 @@ export const projectGroups: ProjectGroup[] = [
         tech: ['TypeScript'],
         isPrivate: true,
         icon: Link,
+        cover: { colors: ['#c4b5fd', '#7c3aed'] },
       },
       {
         name: 'CriptoApp',
@@ -69,6 +80,7 @@ export const projectGroups: ProjectGroup[] = [
         tech: ['TypeScript'],
         isPrivate: true,
         icon: Coins,
+        cover: { colors: ['#fde047', '#ca8a04'] },
       },
     ],
   },

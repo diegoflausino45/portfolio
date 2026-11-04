@@ -2,12 +2,56 @@ import { ExternalLink, Github, Lock } from 'lucide-react'
 import type { Project } from '@/types'
 import { Card } from './ui'
 
-export function ProjectCard({ project }: { project: Project }) {
-  const { name, description, tech, repoUrl, liveUrl, isPrivate, features, icon: Icon } = project
+/**
+ * Capa do card: janela estilo macOS "espiando" pela base de um fundo em degradê,
+ * com o print do projeto ou, sem print, o ícone. Sobe um pouco no hover do card.
+ */
+function ProjectCover({ project }: { project: Project }) {
+  const { name, liveUrl, isPrivate, icon: Icon, cover } = project
+  const gradient = `linear-gradient(135deg, ${cover.colors[0]}, ${cover.colors[1]})`
 
   return (
-    <Card interactive className="flex flex-col">
-      <Icon className="mb-2 size-6 text-accent" />
+    <div
+      aria-hidden="true"
+      className="relative -mx-5 -mt-5 mb-4 aspect-[2/1] overflow-hidden"
+      style={{ background: gradient }}
+    >
+      <div className="absolute inset-x-[8%] top-[14%] -bottom-2 flex flex-col overflow-hidden rounded-t-lg bg-window shadow-[0_10px_30px_rgba(0,0,0,0.3)] ring-1 ring-black/10 transition-transform duration-300 motion-safe:group-hover:-translate-y-1.5">
+        <div className="relative flex h-4.5 flex-none items-center gap-1 border-b border-line px-2">
+          <span className="size-1.5 rounded-full bg-[#ff5f57]" />
+          <span className="size-1.5 rounded-full bg-[#febc2e]" />
+          <span className="size-1.5 rounded-full bg-[#28c840]" />
+          <span className="absolute inset-x-12 truncate text-center text-[9px] text-muted">
+            {liveUrl ? new URL(liveUrl).hostname : name}
+          </span>
+        </div>
+
+        {cover.image ? (
+          <img src={cover.image} alt="" loading="lazy" className="min-h-0 w-full flex-1 object-cover object-top" />
+        ) : (
+          <div className="flex flex-1 flex-col items-center justify-center gap-2 bg-[radial-gradient(var(--color-line-strong)_1px,transparent_1px)] bg-size-[14px_14px]">
+            <span className="flex size-12 items-center justify-center rounded-2xl shadow-lg" style={{ background: gradient }}>
+              <Icon className="size-6 text-white" />
+            </span>
+            {isPrivate && (
+              <span className="flex items-center gap-1 text-[10px] font-medium text-muted">
+                <Lock className="size-2.5" />
+                código privado
+              </span>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+export function ProjectCard({ project }: { project: Project }) {
+  const { name, description, tech, repoUrl, liveUrl, isPrivate, features } = project
+
+  return (
+    <Card interactive className="group flex flex-col overflow-hidden">
+      <ProjectCover project={project} />
 
       <h4 className="mb-1.5 text-base font-bold text-ink">{name}</h4>
       <div className="mb-3 flex-1">
