@@ -1,9 +1,11 @@
 import { AppWindow, GraduationCap, HardHat, Headset, Leaf, Wallet } from 'lucide-react'
-import type { ProjectGroup } from '@/types'
+import type { Project, ProjectGroup } from '@/types'
+import { sgsstCaseStudy } from '@/data/caseStudies'
 
 import aulasCover from '@/assets/projetos/aulas.webp'
 import financeiraCover from '@/assets/projetos/financeira.webp'
 import portfolioCover from '@/assets/projetos/portfolio.webp'
+import sgsstCover from '@/assets/projetos/sgsst.webp'
 
 /** Descrição no topo da página de projetos */
 export const projectsIntro =
@@ -32,15 +34,16 @@ export const projectGroups: ProjectGroup[] = [
           'Sistema em uso na empresa que unificou o controle de EPI e a Análise Preliminar de Risco (APR) em um só login, banco e deploy.',
         tech: ['React', 'TypeScript', 'Node.js', 'Express', 'Prisma', 'SQL Server', 'Docker'],
         features: [
-          'EPI: catálogo, estoque, entregas e devoluções',
-          'APR com PDF e matriz de EPI exigido por risco',
-          'Ordem de Serviço (NR-01), treinamentos, ocorrências, inspeções e plano de ação',
+          'EPI, APR, treinamentos, exames (NR-07) e ocorrências em um só sistema',
+          'Documentos com selo de integridade (SHA-256) e trilha de auditoria',
+          'Eventos do eSocial e PGR, PCMSO, LTCAT e PPP em PDF',
           'Permissões por perfil (PCM, SESMT, admin) e deploy com Docker',
         ],
         isPrivate: true,
         featured: true,
         icon: HardHat,
-        cover: { colors: ['#fbbf24', '#ea580c'] },
+        cover: { image: sgsstCover, colors: ['#fbbf24', '#ea580c'] },
+        caseStudy: sgsstCaseStudy,
       },
       {
         name: 'SBTi Manager — Inventário de Emissões',
@@ -120,7 +123,12 @@ export const projectGroups: ProjectGroup[] = [
   },
 ]
 
+const allProjects = projectGroups.flatMap((group) => group.projects)
+
 /** Projeto marcado com `featured`, exibido na página inicial */
-export const featuredProject = projectGroups
-  .flatMap((group) => group.projects)
-  .find((project) => project.featured)
+export const featuredProject = allProjects.find((project) => project.featured)
+
+/** Projeto cujo estudo de caso tem este slug (página /projetos/<slug>) */
+export function findProjectByCaseStudy(slug: string | undefined): Project | undefined {
+  return allProjects.find((project) => project.caseStudy?.slug === slug)
+}

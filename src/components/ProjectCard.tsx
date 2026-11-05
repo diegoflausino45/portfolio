@@ -1,4 +1,5 @@
-import { ExternalLink, Github, Lock } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { BookOpen, ExternalLink, Github, Lock } from 'lucide-react'
 import type { Project } from '@/types'
 import { Card } from './ui'
 
@@ -47,7 +48,7 @@ function ProjectCover({ project }: { project: Project }) {
 }
 
 export function ProjectCard({ project }: { project: Project }) {
-  const { name, description, tech, repoUrl, liveUrl, isPrivate, features } = project
+  const { name, description, tech, repoUrl, liveUrl, isPrivate, features, caseStudy } = project
 
   return (
     <Card interactive className="group flex flex-col overflow-hidden">
@@ -73,6 +74,15 @@ export function ProjectCard({ project }: { project: Project }) {
         </span>
 
         <div className="flex gap-3">
+          {caseStudy && (
+            <Link
+              to={`/projetos/${caseStudy.slug}`}
+              className="flex items-center gap-1 text-xs font-bold text-accent hover:underline"
+            >
+              <BookOpen className="size-3.5" />
+              Estudo de caso
+            </Link>
+          )}
           {liveUrl && (
             <a
               href={liveUrl}

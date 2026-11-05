@@ -32,7 +32,9 @@ correctness check available (it runs `tsc -b` before bundling, so type errors fa
   component/section markup.
 - **One section per route**: `src/App.tsx` defines the routes and maps each to a component in
   `src/sections/`. Adding a new page means: create the section component, add the `<Route>` in
-  `App.tsx`, and add an entry in `src/data/navigation.ts`.
+  `App.tsx`, and add an entry in `src/data/navigation.ts`. The one nested route is
+  `/projetos/:slug` (`sections/EstudoDeCaso.tsx`): a project gets a case-study page by setting
+  its `caseStudy` field to an entry from `src/data/caseStudies.ts`.
 - **`src/components/`** holds the structural/reusable pieces: `TitleBar` (breadcrumb, derived
   from the matched `navigation.ts` entry), `NavBar` (tab menu), `Panel` (animated wrapper used
   by every section), `ProjectCard`, `TimelineItem` (used for both experience and education), and

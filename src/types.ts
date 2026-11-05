@@ -91,6 +91,35 @@ export interface Project {
   featured?: boolean
   icon: LucideIcon
   cover: ProjectCover
+  /** Página própria em `/projetos/<slug>`, com o card ganhando o link "Estudo de caso" */
+  caseStudy?: CaseStudy
+}
+
+/** Estudo de caso de um projeto: problema, solução, arquitetura e decisões */
+export interface CaseStudy {
+  slug: string
+  /** Resumo abaixo do título */
+  summary: string
+  /** Fatos rápidos no topo (papel, status, ano…) */
+  facts: { label: string; value: string }[]
+  problem: string
+  /** Comparação lado a lado: como era e como ficou */
+  before: string[]
+  after: string[]
+  architecture: {
+    /** Camadas da aplicação, da tela ao banco */
+    layers: { name: string; detail: string }[]
+    /** Como tudo isso é empacotado e publicado */
+    deploy: string
+    /** Grandes áreas do sistema e o que cada uma faz */
+    modules: { name: string; items: string[] }[]
+    /** O que só existe com os módulos juntos */
+    highlight: { title: string; text: string }
+  }
+  decisions: { title: string; description: string }[]
+  results: string[]
+  /** Aviso no fim da página (ex: por que o código é privado) */
+  note: string
 }
 
 /** Capa do card de projeto: uma janela estilo macOS sobre um fundo em degradê */

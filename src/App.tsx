@@ -17,6 +17,7 @@ import { Sobre } from '@/sections/Sobre'
 import { Formacao } from '@/sections/Formacao'
 import { Experiencia } from '@/sections/Experiencia'
 import { Projetos } from '@/sections/Projetos'
+import { EstudoDeCaso } from '@/sections/EstudoDeCaso'
 import { Stack } from '@/sections/Stack'
 import { Contato } from '@/sections/Contato'
 
@@ -46,8 +47,12 @@ export default function App() {
     return () => clearTimeout(id)
   }, [notice])
 
-  const breadcrumb =
-    navItems.find((item) => item.path === location.pathname)?.breadcrumb ?? 'início'
+  // Em subpáginas (ex: /projetos/sgsst) o resto do caminho entra no breadcrumb: "projetos / sgsst"
+  const section = navItems.find(
+    ({ path }) => location.pathname === path || location.pathname.startsWith(`${path}/`),
+  )
+  const subpage = section ? location.pathname.slice(section.path.length + 1) : ''
+  const breadcrumb = section ? [section.breadcrumb, subpage].filter(Boolean).join(' / ') : 'início'
 
   const openTerminal = (command?: string) => setTerminal({ loaded: true, open: true, command })
 
@@ -116,6 +121,7 @@ export default function App() {
               <Route path="/formacao" element={<Formacao />} />
               <Route path="/experiencia" element={<Experiencia />} />
               <Route path="/projetos" element={<Projetos />} />
+              <Route path="/projetos/:slug" element={<EstudoDeCaso />} />
               <Route path="/stack" element={<Stack />} />
               <Route path="/contato" element={<Contato />} />
               <Route path="*" element={<Navigate to="/" replace />} />
