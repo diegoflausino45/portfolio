@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import { Panel } from '@/components/Panel'
 import { ProjectCard } from '@/components/ProjectCard'
 import { Card, SectionHeader } from '@/components/ui'
-import { moreProjectsNote, projectGroups } from '@/data/projects'
+import { moreProjectsNote, projectGroups, projectsIntro } from '@/data/projects'
 import { profile } from '@/data/profile'
 
 export function Projetos() {
@@ -12,7 +12,7 @@ export function Projetos() {
       <SectionHeader
         eyebrow="O que já construí"
         title="Projetos"
-        description="Uma seleção de projetos pessoais e de estudo — alguns públicos, outros sistemas internos desenvolvidos sob medida."
+        description={projectsIntro}
       />
 
       {projectGroups.map(({ title, hint, projects }) => (

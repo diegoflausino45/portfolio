@@ -56,7 +56,7 @@ export const stackGroups: StackGroup[] = [
   },
   {
     title: 'Banco de dados',
-    items: ['PostgreSQL', 'MongoDB', 'MySQL'],
+    items: ['PostgreSQL', 'SQL Server', 'MySQL', 'MongoDB', 'Supabase'],
   },
   {
     title: 'Ferramentas & Integrações',
