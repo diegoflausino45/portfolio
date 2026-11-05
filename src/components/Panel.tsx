@@ -2,19 +2,19 @@ import type { ReactNode } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 
 /**
- * Wrapper animado usado por todas as seções.
+ * Wrapper animado usado por todas as seções: a nova seção entra no lugar da
+ * anterior na hora e só desliza alguns pixels. Sem fade nem animação de saída,
+ * porque a área de conteúdo ficava vazia entre uma seção e outra (a tela "piscava").
  * Respeita a preferência de "reduzir movimento" do sistema operacional.
- * A saída é bem curta: com `AnimatePresence mode="wait"` a próxima seção só
- * aparece depois que a anterior termina de sair.
  */
 export function Panel({ children }: { children: ReactNode }) {
   const reduceMotion = useReducedMotion()
 
   return (
     <motion.section
-      initial={reduceMotion ? false : { opacity: 0, y: 6 }}
-      animate={{ opacity: 1, y: 0, transition: { duration: 0.18, ease: 'easeOut' } }}
-      exit={reduceMotion ? undefined : { opacity: 0, transition: { duration: 0.08 } }}
+      initial={reduceMotion ? false : { y: 8 }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.2, ease: 'easeOut' }}
     >
       {children}
     </motion.section>

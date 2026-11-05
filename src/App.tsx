@@ -1,6 +1,5 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
-import { AnimatePresence } from 'framer-motion'
 
 import { AboutDialog } from '@/components/AboutDialog'
 import { Dock } from '@/components/Dock'
@@ -34,8 +33,9 @@ export default function App() {
   const [terminal, setTerminal] = useState({ loaded: false, open: false, command: undefined as string | undefined })
   const [notice, setNotice] = useState<string | null>(null)
 
-  // Cada troca de seção volta o scroll interno para o topo.
-  useEffect(() => {
+  // Cada troca de seção volta o scroll interno para o topo — antes de pintar,
+  // para a seção nova não aparecer por um quadro na posição de scroll da anterior.
+  useLayoutEffect(() => {
     contentRef.current?.scrollTo({ top: 0 })
   }, [location.pathname])
 
@@ -109,18 +109,17 @@ export default function App() {
             ref={contentRef}
             className="scrollbar-slim min-h-0 flex-1 overflow-y-auto px-6 py-10 md:px-13"
           >
-            <AnimatePresence mode="wait">
-              <Routes location={location} key={location.pathname}>
-                <Route path="/" element={<Inicio />} />
-                <Route path="/sobre" element={<Sobre />} />
-                <Route path="/formacao" element={<Formacao />} />
-                <Route path="/experiencia" element={<Experiencia />} />
-                <Route path="/projetos" element={<Projetos />} />
-                <Route path="/stack" element={<Stack />} />
-                <Route path="/contato" element={<Contato />} />
-                <Route path="*" element={<Navigate to="/" replace />} />
-              </Routes>
-            </AnimatePresence>
+            {/* A key remonta a seção a cada troca, para a animação de entrada do Panel rodar */}
+            <Routes key={location.pathname}>
+              <Route path="/" element={<Inicio />} />
+              <Route path="/sobre" element={<Sobre />} />
+              <Route path="/formacao" element={<Formacao />} />
+              <Route path="/experiencia" element={<Experiencia />} />
+              <Route path="/projetos" element={<Projetos />} />
+              <Route path="/stack" element={<Stack />} />
+              <Route path="/contato" element={<Contato />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
           </main>
         </div>
       </div>
