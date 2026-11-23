@@ -1,8 +1,7 @@
-import { AppWindow, Beef, Croissant, HardHat, Headset, Leaf, Store, Wallet } from 'lucide-react'
+import { AppWindow, Croissant, HardHat, Headset, Leaf, Store, Wallet } from 'lucide-react'
 import type { Project, ProjectGroup } from '@/types'
 import { sgsstCaseStudy } from '@/data/caseStudies'
 
-import brasaBurgerCover from '@/assets/projetos/brasa-burger.webp'
 import financeiraCover from '@/assets/projetos/financeira.webp'
 import menuzeiroCover from '@/assets/projetos/menuzeiro.webp'
 import padariaCover from '@/assets/projetos/padaria.webp'
@@ -44,7 +43,7 @@ export const projectGroups: ProjectGroup[] = [
         liveUrl: 'https://padaria-delicias.vercel.app',
         isPrivate: true,
         icon: Croissant,
-        cover: { image: padariaCover, colors: ['#fcd34d', '#b45309'] },
+        cover: { image: padariaCover, colors: ['#57534e', '#1c1917'] },
       },
       {
         name: 'Menuzeiro',
@@ -60,22 +59,6 @@ export const projectGroups: ProjectGroup[] = [
         isPrivate: true,
         icon: Store,
         cover: { image: menuzeiroCover, colors: ['#fb923c', '#c2410c'] },
-      },
-      {
-        name: 'Brasa Burger — demonstração',
-        description:
-          'Cardápio de uma hamburgueria fictícia feito no Menuzeiro, aberto para testar: dá para fazer um pedido completo, do produto ao Pix.',
-        tech: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind CSS 4'],
-        features: [
-          'Busca, categorias, produto com observação e sacola',
-          'Entrega ou retirada, dados do cliente e tela de pedido enviado com QR code Pix',
-          'Tudo roda no navegador: nenhum pedido é salvo ou enviado',
-          'No computador, o cardápio aparece num celular com QR code para abrir no seu',
-        ],
-        liveUrl: 'https://menuzeiro.vercel.app/demo/brasa-burger',
-        isPrivate: true,
-        icon: Beef,
-        cover: { image: brasaBurgerCover, colors: ['#fbbf24', '#b91c1c'] },
       },
     ],
   },
@@ -96,7 +79,7 @@ export const projectGroups: ProjectGroup[] = [
         isPrivate: true,
         featured: true,
         icon: HardHat,
-        cover: { image: sgsstCover, colors: ['#fbbf24', '#ea580c'] },
+        cover: { image: sgsstCover, colors: ['#60a5fa', '#1d4ed8'] },
         caseStudy: sgsstCaseStudy,
       },
       {
