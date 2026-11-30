@@ -1,133 +1,137 @@
 # Portfólio — Diego Flausino
 
-Portfólio pessoal construído como uma **janela de aplicativo dentro do navegador**: a página em si
-não rola, apenas o conteúdo interno da janela, e a navegação acontece exclusivamente pelo menu
-horizontal de abas.
+Portfólio pessoal construído como um **desktop macOS dentro do navegador**: barra de menu
+funcional, Dock, janela de aplicativo que não rola (só o conteúdo interno rola) e um terminal
+que responde a comandos de verdade.
+
+**[Ver ao vivo →](https://diegoflausino.vercel.app)**
+
+## O que tem de diferente
+
+**Terminal funcional.** Abre pelo Dock ou pela barra de menu e aceita comandos:
+
+| Comando         | O que faz                                  |
+| --------------- | ------------------------------------------ |
+| `help`          | lista os comandos disponíveis              |
+| `whoami`        | ficha de apresentação                      |
+| `git log`       | a carreira renderizada commit a commit     |
+| `cat agora.txt` | no que estou trabalhando agora             |
+| `ls`            | lista as seções do site                    |
+| `cd <seção>`    | navega para uma seção (ex.: `cd projetos`) |
+| `stack`         | tecnologias que uso                        |
+| `contato`       | e-mail, LinkedIn e GitHub                  |
+| `curriculo`     | baixa o currículo em PDF                   |
+| `clear`         | limpa a tela (ou `Ctrl+L`)                 |
+| `exit`          | fecha o terminal (ou `Esc`)                |
+
+O `git log` não é texto fixo: é gerado a partir de `src/data/experience.ts`, convertendo cargos
+em commits `feat` (pela data de início) e formações em commits `docs` (pelo ano de conclusão),
+ordenados do mais recente para o mais antigo, com hash FNV-1a estável por entrada. Atualizar a
+experiência no arquivo de dados atualiza o `git log` sozinho.
+
+**Estudos de caso.** Projetos podem ter uma página própria em `/projetos/:slug`, com a decisão
+técnica por trás de cada escolha — o do SGSST, por exemplo, cobre integridade de documentos
+assinados, numeração sob concorrência e separação de papéis.
+
+**Tema claro e escuro**, aplicado antes da primeira pintura por um script inline no `index.html`
+para não piscar no carregamento.
 
 ## Stack
 
-| Camada       | Tecnologia                                            |
-| ------------ | ----------------------------------------------------- |
-| Build        | [Vite](https://vite.dev) 6                            |
-| UI           | [React](https://react.dev) 19 + TypeScript            |
-| Estilo       | [Tailwind CSS](https://tailwindcss.com) 4 (CSS-first) |
-| Rotas        | [React Router](https://reactrouter.com) 7 (HashRouter)|
-| Animações    | [Framer Motion](https://www.framer.com/motion/)       |
-| Ícones       | [Lucide React](https://lucide.dev)                    |
+| Camada    | Tecnologia                                             |
+| --------- | ------------------------------------------------------ |
+| Build     | [Vite](https://vite.dev) 6                             |
+| UI        | [React](https://react.dev) 19 + TypeScript             |
+| Estilo    | [Tailwind CSS](https://tailwindcss.com) 4 (CSS-first)  |
+| Rotas     | [React Router](https://reactrouter.com) 7 (HashRouter) |
+| Animações | [Framer Motion](https://www.framer.com/motion/)        |
+| Ícones    | [Lucide React](https://lucide.dev)                     |
+
+## Decisões técnicas
+
+- **HashRouter em vez de BrowserRouter** — permite hospedar em qualquer servidor estático
+  (GitHub Pages, Vercel, Netlify) sem configurar rewrites, e mantém deep-links do tipo
+  `site.com/#/projetos` funcionando junto com os botões voltar/avançar do navegador.
+- **Tailwind v4 CSS-first** — não existe `tailwind.config.js`; o tema é declarado com `@theme`
+  direto no `src/index.css`. Alterar `--color-brand` propaga para botões, links, ícones e
+  destaques do site inteiro, sem configuração em JS.
+- **Dois papéis para a cor da marca** — `bg-brand` para preenchimentos que carregam texto
+  branco, `text-accent` para texto e ícones na cor da marca (mais claro no tema escuro, para
+  manter contraste legível).
+- **Conteúdo separado da apresentação** — todo o texto vive em `src/data/`, tipado por
+  `src/types.ts`; os componentes não têm conteúdo hardcoded. Trocar depois para um CMS ou API
+  não exige tocar nos componentes.
+- **Terminal carregado sob demanda** — fica fora do bundle inicial e só é baixado quando o
+  usuário abre.
+- **Acessibilidade** — navegação por teclado com foco visível, `aria-label` nos links externos,
+  `role="meter"` nas barras de idioma e respeito à preferência de movimento reduzido do sistema.
 
 ## Como rodar
 
 Requer **Node.js 18+**.
 
 ```bash
-# 1. Instalar dependências
-npm install
-
-# 2. Ambiente de desenvolvimento (http://localhost:5173)
-npm run dev
-
-# 3. Build de produção (gera a pasta dist/)
-npm run build
-
-# 4. Pré-visualizar o build
-npm run preview
+npm install      # instalar dependências
+npm run dev      # desenvolvimento em http://localhost:5173
+npm run build    # typecheck (tsc -b) + build de produção em dist/
+npm run preview  # pré-visualizar o build
 ```
+
+Não há suíte de testes; `npm run build` roda `tsc -b` antes do bundle, então erro de tipo
+quebra o build.
 
 ## Estrutura
 
 ```
 src/
-├── main.tsx              # Entrada — monta o HashRouter
-├── App.tsx               # Shell da janela + definição das rotas
-├── index.css             # Tailwind + design tokens (@theme) + utilitários
-├── types.ts              # Tipos compartilhados de todo o conteúdo
+├── main.tsx                   # Entrada — monta o HashRouter
+├── App.tsx                    # Shell do desktop + rotas
+├── index.css                  # Tailwind + design tokens (@theme)
+├── types.ts                   # Tipos de todo o conteúdo
 ├── lib/
-│   └── cn.ts             # Helper para concatenar classes condicionais
-├── data/                 # TODO o conteúdo do portfólio vive aqui
-│   ├── profile.ts        # Dados pessoais, bio, serviços, idiomas, soft skills
-│   ├── experience.ts     # Experiência profissional e formação acadêmica
-│   ├── projects.ts       # Projetos agrupados por categoria
-│   ├── stack.ts          # Stack técnica por categoria
-│   ├── contact.ts        # Itens de contato
-│   └── navigation.ts     # Abas do menu (rota + rótulo + ícone)
+│   ├── cn.ts                  # Concatenação condicional de classes
+│   ├── theme.ts               # Alternância de tema claro/escuro
+│   └── clipboard.ts           # Cópia para a área de transferência
+├── data/                      # TODO o conteúdo do site vive aqui
+│   ├── profile.ts             # Bio, serviços, idiomas, soft skills
+│   ├── experience.ts          # Experiência e formação
+│   ├── projects.ts            # Projetos por categoria
+│   ├── caseStudies.ts         # Estudos de caso de projetos
+│   ├── stack.ts               # Stack técnica por categoria
+│   ├── terminal.ts            # Saídas do terminal + git log da carreira
+│   ├── contact.ts             # Itens de contato
+│   ├── navigation.ts          # Abas do menu e rótulos
+│   └── iconPaths.ts           # Caminhos de ícones
 ├── components/
-│   ├── TitleBar.tsx      # Barra de título com breadcrumb dinâmico
-│   ├── NavBar.tsx        # Menu horizontal de abas
-│   ├── Panel.tsx         # Wrapper animado usado por todas as seções
-│   ├── ProjectCard.tsx   # Card de projeto
-│   ├── TimelineItem.tsx  # Item de linha do tempo (experiência/formação)
-│   └── ui.tsx            # SectionHeader, SubTitle, Card, Chip, ActionLink
-└── sections/             # Uma seção por rota
+│   ├── MenuBar.tsx            # Barra de menu do macOS
+│   ├── Dock.tsx               # Dock
+│   ├── Terminal.tsx           # Terminal (carregado sob demanda)
+│   ├── terminalCommands.tsx   # Implementação dos comandos
+│   ├── AboutDialog.tsx        # Diálogo "Sobre"
+│   ├── TitleBar.tsx           # Barra de título com breadcrumb
+│   ├── NavBar.tsx             # Menu horizontal de abas
+│   ├── Panel.tsx              # Wrapper animado das seções
+│   ├── ProjectCard.tsx        # Card de projeto
+│   ├── TimelineItem.tsx       # Item de linha do tempo
+│   ├── Avatar.tsx             # Foto de perfil
+│   └── ui.tsx                 # Primitivos compartilhados
+└── sections/                  # Uma seção por rota
     ├── Inicio.tsx
     ├── Sobre.tsx
     ├── Formacao.tsx
     ├── Experiencia.tsx
     ├── Projetos.tsx
+    ├── EstudoDeCaso.tsx       # Rota aninhada /projetos/:slug
     ├── Stack.tsx
     └── Contato.tsx
 ```
 
-### Onde editar o conteúdo
-
-**Todo o texto do site está em `src/data/`** — os componentes não têm conteúdo hardcoded.
-Para atualizar sua bio, adicionar um projeto ou trocar uma tecnologia, edite apenas o arquivo de
-dados correspondente; o layout se ajusta sozinho.
-
-## Personalizações comuns
-
-### Trocar a foto de perfil
-
-O círculo tracejado na tela inicial é um placeholder. Para usar sua foto real:
-
-1. Coloque o arquivo em `public/foto.jpg`
-2. Em `src/sections/Inicio.tsx`, substitua o componente `PhotoPlaceholder` por:
-
-```tsx
-<img
-  src="/foto.jpg"
-  alt="Diego Flausino"
-  className="size-[168px] flex-none rounded-full object-cover"
-/>
-```
-
-### Atualizar o currículo em PDF
-
-Substitua `public/curriculo-diego-flausino.pdf` pelo arquivo novo (mantendo o nome), ou ajuste
-`resumeUrl` em `src/data/profile.ts`.
-
-### Trocar a paleta de cores
-
-Todas as cores são tokens definidos em `src/index.css`, dentro do bloco `@theme`. Alterar
-`--color-brand` já propaga para botões, links, ícones e destaques do site inteiro.
-
-### Adicionar uma nova seção
-
-1. Crie o componente em `src/sections/`
-2. Adicione a rota em `src/App.tsx`
-3. Adicione a entrada correspondente em `src/data/navigation.ts`
-
-## Decisões técnicas
-
-- **HashRouter em vez de BrowserRouter** — permite hospedar em qualquer servidor estático
-  (GitHub Pages, Vercel, Netlify) sem precisar configurar rewrites, e mantém deep-links do tipo
-  `site.com/#/projetos` funcionando junto com os botões voltar/avançar do navegador.
-- **Tailwind v4 CSS-first** — não existe `tailwind.config.js`; o tema é declarado com `@theme`
-  direto no CSS, e o plugin `@tailwindcss/vite` cuida do resto.
-- **Conteúdo separado da apresentação** — todo texto fica em `src/data/`, tipado por `src/types.ts`,
-  o que permite trocar depois para um CMS ou API sem tocar nos componentes.
-- **Acessibilidade** — navegação por teclado com foco visível, `aria-label` nos links externos,
-  `role="meter"` nas barras de idioma e respeito à preferência de movimento reduzido do sistema.
+O alias `@/*` aponta para `src/*` — use `@/...` em vez de caminhos relativos entre diretórios.
 
 ## Deploy
 
-O projeto é 100% estático. Depois de `npm run build`, publique a pasta `dist/`.
-
-```bash
-# Vercel
-npx vercel --prod
-
-# Ou suba a pasta dist/ em qualquer hospedagem estática
-```
+O projeto é 100% estático. Depois de `npm run build`, publique a pasta `dist/` em qualquer
+hospedagem estática.
 
 ---
 
