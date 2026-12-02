@@ -42,21 +42,26 @@ export const projectGroups: ProjectGroup[] = [
         ],
         liveUrl: 'https://padaria-delicias.vercel.app',
         isPrivate: true,
+        featured: true,
+        inProduction: true,
         icon: Croissant,
         cover: { image: padariaCover, colors: ['#57534e', '#1c1917'] },
       },
       {
         name: 'Menuzeiro',
         description:
-          'Meu produto: o sistema da padaria virou uma plataforma de cardápios online para negócios de comida, com uma loja por subdomínio.',
-        tech: ['Next.js 15', 'React 19', 'TypeScript', 'Supabase', 'Tailwind CSS 4'],
+          'Meu SaaS: o sistema da padaria virou uma plataforma de cardápios online para negócios de comida, com assinatura e uma loja por endereço.',
+        tech: ['Next.js 15', 'React 19', 'TypeScript', 'Supabase', 'Mercado Pago', 'Tailwind CSS 4'],
         features: [
-          'Várias lojas no mesmo sistema, cada uma no próprio endereço',
-          'Planos e contratação com prévia do cardápio ao vivo',
-          'Painel de gestão com loja de demonstração e tutorial guiado',
+          'Várias lojas no mesmo sistema, cada uma no próprio endereço e com cardápio adaptado ao segmento',
+          'Assinatura pelo Mercado Pago (cartão recorrente ou Pix), com plano mensal ou anual',
+          'Central para criar lojas, trocar planos e controlar mensalidades sem mexer no banco',
+          'Contratação com prévia do cardápio ao vivo e painel de gestão com tutorial guiado',
         ],
         liveUrl: 'https://menuzeiro.vercel.app',
         isPrivate: true,
+        featured: true,
+        inProduction: true,
         icon: Store,
         cover: { image: menuzeiroCover, colors: ['#fb923c', '#c2410c'] },
       },
@@ -78,6 +83,7 @@ export const projectGroups: ProjectGroup[] = [
         ],
         isPrivate: true,
         featured: true,
+        inProduction: true,
         icon: HardHat,
         cover: { image: sgsstCover, colors: ['#60a5fa', '#1d4ed8'] },
         caseStudy: sgsstCaseStudy,
@@ -148,8 +154,8 @@ export const projectGroups: ProjectGroup[] = [
 
 const allProjects = projectGroups.flatMap((group) => group.projects)
 
-/** Projeto marcado com `featured`, exibido na página inicial */
-export const featuredProject = allProjects.find((project) => project.featured)
+/** Projetos marcados com `featured`, exibidos na página inicial */
+export const featuredProjects = allProjects.filter((project) => project.featured)
 
 /** Projeto cujo estudo de caso tem este slug (página /projetos/<slug>) */
 export function findProjectByCaseStudy(slug: string | undefined): Project | undefined {

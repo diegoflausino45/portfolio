@@ -87,8 +87,10 @@ export interface Project {
   isPrivate?: boolean
   /** Principais funcionalidades / o que foi construído — exibidas em lista no card */
   features?: string[]
-  /** Exibe o projeto no card de destaque da página inicial (use em apenas um) */
+  /** Exibe o projeto em "Projetos em destaque" na página inicial (use em até três) */
   featured?: boolean
+  /** Em uso de verdade (na empresa, num cliente ou como produto no ar): conta em "sistemas em produção" */
+  inProduction?: boolean
   icon: LucideIcon
   cover: ProjectCover
   /** Página própria em `/projetos/<slug>`, com o card ganhando o link "Estudo de caso" */

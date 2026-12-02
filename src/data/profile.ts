@@ -18,7 +18,7 @@ import {
 } from 'lucide-react'
 import type { AboutSpec, Highlight, Language, Service, SocialLink, Stat } from '@/types'
 import { experiences, monthsOfExperience } from './experience'
-import { stackGroups } from './stack'
+import { projectGroups } from './projects'
 
 export const profile = {
   name: 'Diego Flausino',
@@ -38,11 +38,12 @@ export const profile = {
   contactNote: 'Prefiro contato por e-mail ou LinkedIn — costumo responder em até 1 dia útil.',
   greeting: 'Olá, eu sou o Diego 👋',
   headline:
-    'Formado em Análise e Desenvolvimento de Sistemas, desenvolvo aplicações web com React, Next.js, TypeScript, Node.js, Express, Prisma e PostgreSQL — de interfaces responsivas a APIs REST completas. Baseado em Cafelândia, SP.',
+    'Desenvolvo sistemas web de ponta a ponta, do banco ao deploy, com React, Next.js, TypeScript, Node.js e PostgreSQL. Hoje eles rodam na empresa onde trabalho, num cliente real e no Menuzeiro, meu SaaS de cardápios online. Baseado em Cafelândia, SP.',
   bio: [
-    'Sou Desenvolvedor Full Stack formado em Análise e Desenvolvimento de Sistemas, com experiência no desenvolvimento de aplicações web utilizando React, Next.js, TypeScript, Node.js, Express, Prisma e PostgreSQL.',
-    'Atuo na construção de interfaces responsivas, APIs REST, autenticação com JWT, integração com bancos de dados e desenvolvimento de sistemas CRUD.',
-    'Minha experiência profissional em infraestrutura e suporte de TI fortaleceu habilidades de resolução de problemas, análise de requisitos, documentação técnica e compreensão da arquitetura de sistemas — contribuindo para uma visão completa do ciclo de desenvolvimento de software.',
+    'Sou Desenvolvedor Full Stack formado em Análise e Desenvolvimento de Sistemas pela FATEC Lins. Hoje sou Analista de TI Pleno na Ultra Displays, onde desenvolvo os sistemas internos da empresa, como o SGSST, que reúne o controle de EPI, a Análise Preliminar de Risco e a Segurança do Trabalho em uma só plataforma.',
+    'Fora da empresa, criei o sistema de pedidos da Padaria Delícias Artesanais, um cliente real, e o transformei no Menuzeiro: uma plataforma de cardápios online com pedidos, Pix, assinatura e painel de gestão para negócios de comida.',
+    'Trabalho com React, Next.js, TypeScript, Node.js, Express, Prisma, PostgreSQL, SQL Server e Supabase, e cuido do ciclo inteiro: modelagem do banco, API, interface, testes e deploy com Docker e Vercel.',
+    'Antes do desenvolvimento, passei por infraestrutura e suporte de TI (redes, Windows Server e atendimento). Essa base me ajuda a entender como os sistemas rodam de verdade e a conversar com quem usa.',
   ],
   hobbies: 'Gosto de jogar xadrez, futebol, videogame e assistir a filmes nas horas vagas.',
 } as const
@@ -64,13 +65,12 @@ export const socials: SocialLink[] = [
 /** Anos completos de experiência, calculados a partir dos períodos em experience.ts */
 const yearsInIT = Math.floor(monthsOfExperience() / 12)
 
-/** Tecnologias da página Stack, arredondadas para baixo de 5 em 5 (ex: 31 → "30+") */
-const techCount = new Set(stackGroups.flatMap((group) => group.items)).size
-const techRounded = Math.max(5, Math.floor(techCount / 5) * 5)
+/** Projetos marcados com `inProduction` em projects.ts */
+const inProduction = projectGroups.flatMap((group) => group.projects).filter((project) => project.inProduction).length
 
 export const stats: Stat[] = [
+  { value: `${inProduction}`, label: 'sistemas em produção' },
   { value: `${yearsInIT}+`, label: yearsInIT === 1 ? 'ano em TI' : 'anos em TI' },
-  { value: `${techRounded}+`, label: 'tecnologias' },
   { value: 'ADS', label: 'formado pela FATEC' },
 ]
 
@@ -83,12 +83,12 @@ export const services: Service[] = [
   },
   {
     title: 'Back-end',
-    description: 'APIs REST com Node.js, Express e Prisma ORM, com autenticação JWT.',
+    description: 'APIs REST com Node.js, Express e Prisma, autenticação JWT e validação com Zod.',
     icon: Server,
   },
   {
     title: 'Banco de dados',
-    description: 'Modelagem e integração com PostgreSQL, MongoDB e MySQL.',
+    description: 'Modelagem e integração com PostgreSQL, SQL Server e Supabase.',
     icon: Database,
   },
   {
@@ -100,9 +100,9 @@ export const services: Service[] = [
 ]
 
 export const highlights: Highlight[] = [
-  { text: 'Atualmente: Analista de TI Pleno na Ultra Displays (Cafelândia/SP)', icon: Rocket },
+  { text: 'Atualmente: Analista de TI Pleno na Ultra Displays, desenvolvendo os sistemas internos', icon: Rocket },
   { text: 'Formado em Análise e Desenvolvimento de Sistemas — FATEC Lins', icon: GraduationCap },
-  { text: 'Construindo projetos full-stack com React, Next.js e Node.js', icon: Code },
+  { text: 'Criador do Menuzeiro, plataforma de cardápios online com pedidos e Pix', icon: Code },
   { text: 'Inglês intermediário — leio documentação técnica com tranquilidade', icon: Globe },
 ]
 

@@ -14,8 +14,13 @@ export const experiences: Experience[] = [
     company: 'Ultra Displays',
     location: 'Cafelândia/SP',
     period: 'ago/2026 – atual',
-    // Adicione aqui as responsabilidades novas assumidas como Pleno.
-    bullets: [],
+    bullets: [
+      'Desenvolvimento do SGSST, sistema de Segurança e Saúde do Trabalho que unificou o controle de EPI, a APR e os módulos de SST (React, Node.js, Prisma e SQL Server)',
+      'Desenvolvimento do SBTi Manager, inventário de emissões de gases de efeito estufa no padrão GHG Protocol, com testes automatizados',
+      'Implantação dos sistemas internos com Docker e nginx no servidor da empresa',
+      'Administração de Windows Server, Active Directory e suporte de TI',
+    ],
+    skills: ['Desenvolvimento full stack', 'Modelagem de dados', 'Docker', 'Levantamento de requisitos'],
   },
   {
     role: 'Analista de TI Jr.',
@@ -23,6 +28,7 @@ export const experiences: Experience[] = [
     location: 'Cafelândia/SP',
     period: 'ago/2025 – jul/2026',
     bullets: [
+      'Desenvolvimento dos primeiros sistemas internos: controle de EPI, controle de uniformes e lista de ramais',
       'Administração de ambientes Windows Server e Active Directory',
       'Gerenciamento de usuários, permissões e políticas de acesso',
       'Suporte técnico N1 e N2 (hardware, software e rede)',

@@ -8,7 +8,7 @@ import { Panel } from '@/components/Panel'
 import { ProjectCard } from '@/components/ProjectCard'
 import { ActionLink, Card, SubTitle } from '@/components/ui'
 import { homeShortcuts } from '@/data/navigation'
-import { featuredProject } from '@/data/projects'
+import { featuredProjects } from '@/data/projects'
 import { profile, services, stats } from '@/data/profile'
 
 /** Foto de perfil (640px em WebP com transparência — mantenha a imagem leve ao trocá-la). */
@@ -62,19 +62,21 @@ export function Inicio() {
         <ProfilePhoto />
       </div>
 
-      {featuredProject && (
+      {featuredProjects.length > 0 && (
         <>
-          <SubTitle>Projeto em destaque</SubTitle>
-          <div className="grid gap-4 md:grid-cols-[minmax(0,560px)_auto] md:items-end">
-            <ProjectCard project={featuredProject} />
-            <Link
-              to="/projetos"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-accent hover:underline"
-            >
-              Ver todos os projetos
-              <ArrowRight className="size-3.5" />
-            </Link>
+          <SubTitle>Projetos em destaque</SubTitle>
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {featuredProjects.map((project) => (
+              <ProjectCard key={project.name} project={project} />
+            ))}
           </div>
+          <Link
+            to="/projetos"
+            className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-accent hover:underline"
+          >
+            Ver todos os projetos
+            <ArrowRight className="size-3.5" />
+          </Link>
         </>
       )}
 

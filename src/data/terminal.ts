@@ -36,8 +36,8 @@ export const careerCommits: CareerCommit[] = [
 
 /** Saída de `cat agora.txt` */
 export const terminalNow = [
-  'automatizando rotinas de TI na Ultra Displays',
-  'construindo projetos full stack com Next.js, Node.js e PostgreSQL',
+  'desenvolvendo o SGSST, o sistema de Segurança do Trabalho da Ultra Displays',
+  'evoluindo o Menuzeiro: novas lojas, assinaturas e adicionais no cardápio',
   'estudando arquitetura de APIs, testes e deploy',
 ]
 
