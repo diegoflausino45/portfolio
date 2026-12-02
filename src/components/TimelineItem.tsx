@@ -1,3 +1,4 @@
+import { Wrench } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import { Chip } from './ui'
 
@@ -37,17 +38,27 @@ interface TimelineItemProps extends RoleDetailsProps {
   period: string
   title: string
   subtitle: string
+  /** "Onde usei": onde o que foi aprendido aparece hoje */
+  appliedIn?: string
 }
 
-export function TimelineItem({ period, title, subtitle, bullets, skills }: TimelineItemProps) {
+export function TimelineItem({ period, title, subtitle, bullets, skills, appliedIn }: TimelineItemProps) {
   return (
     <article className="grid gap-6 border-b border-brand-soft py-5 last:border-b-0 md:grid-cols-[170px_1fr]">
       <p className="text-sm text-muted">{period}</p>
 
       <div>
-        <h4 className="text-base font-bold text-ink">{title}</h4>
+        <h3 className="text-base font-bold text-ink">{title}</h3>
         <p className="mb-2 text-sm font-bold text-accent">{subtitle}</p>
         <RoleDetails bullets={bullets} skills={skills} />
+        {appliedIn && (
+          <p className="flex items-start gap-1.5 text-sm text-body">
+            <Wrench className="mt-0.5 size-3.5 flex-none text-accent" aria-hidden="true" />
+            <span>
+              <span className="font-semibold text-ink-soft">Onde usei:</span> {appliedIn}
+            </span>
+          </p>
+        )}
       </div>
     </article>
   )

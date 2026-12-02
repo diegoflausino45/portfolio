@@ -1,4 +1,4 @@
-import type { Education, Experience } from '@/types'
+import type { Course, Education, Experience } from '@/types'
 
 const MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
 
@@ -82,11 +82,16 @@ export const experiences: Experience[] = [
   },
 ]
 
+/*
+ * Formação: `details` aceita TCC, disciplinas que você usa hoje e projetos feitos no curso
+ * (vira uma lista); `appliedIn` mostra "Onde usei" embaixo.
+ */
 export const education: Education[] = [
   {
     course: 'Análise e Desenvolvimento de Sistemas',
     institution: 'Faculdade de Tecnologia de Lins (FATEC)',
     period: '2022 – 2024',
+    appliedIn: 'SGSST, SBTi Manager e HelpDesk',
   },
   {
     course: 'Técnico em Desenvolvimento de Sistemas',
@@ -99,6 +104,23 @@ export const education: Education[] = [
     period: '2019 – 2021',
   },
 ]
+
+/*
+ * Cursos livres e certificações. A parte só aparece na página Formação quando há pelo
+ * menos um item. Exemplo:
+ *   {
+ *     name: 'React: do zero ao avançado',
+ *     provider: 'Udemy',
+ *     year: '2024',
+ *     hours: 40,
+ *     certificateUrl: 'https://...',
+ *     appliedIn: 'Menuzeiro e Gestão Financeira',
+ *   },
+ */
+export const courses: Course[] = []
+
+/** "Estudando agora" na página Formação (mesmo assunto do `cat agora.txt` do terminal) */
+export const studyingNow = ['Arquitetura de APIs', 'Testes automatizados', 'Deploy e infraestrutura com Docker']
 
 /**
  * Total de meses trabalhados, somando todos os períodos de `experiences`

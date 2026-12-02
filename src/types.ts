@@ -74,6 +74,23 @@ export interface Education {
   course: string
   institution: string
   period: string
+  /** Destaques do curso: TCC, disciplinas que usa hoje, projetos feitos no curso */
+  details?: string[]
+  /** Onde o que foi aprendido aparece hoje (ex: "SGSST, SBTi Manager e HelpDesk") */
+  appliedIn?: string
+}
+
+/** Curso livre ou certificação, na página Formação */
+export interface Course {
+  name: string
+  /** Plataforma ou instituição (ex: Alura, Udemy, Microsoft) */
+  provider: string
+  year: string
+  /** Carga horária, em horas */
+  hours?: number
+  /** Link público para conferir o certificado */
+  certificateUrl?: string
+  appliedIn?: string
 }
 
 export interface Project {
