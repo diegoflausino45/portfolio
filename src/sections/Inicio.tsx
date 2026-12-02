@@ -15,18 +15,21 @@ import { profile, services, stats } from '@/data/profile'
 /**
  * Foto de perfil (WebP com transparência em 640px e 320px, para o celular baixar a
  * menor). É o maior elemento da página no computador, então carrega com prioridade.
+ * A coluna da foto ocupa o espaço que sobra ao lado do texto (inteira no celular) e a
+ * foto, 75% dela: a largura não pode depender do tamanho natural da imagem, que com
+ * srcset passa a vir do `sizes` e deixava a foto pequena.
  */
 function ProfilePhoto() {
   return (
-    <div className="flex items-center justify-center">
+    <div className="flex w-full items-center justify-center md:w-auto md:flex-1">
       <img
         src={photo}
         srcSet={`${photoSmall} 320w, ${photo} 640w`}
-        sizes="(min-width: 768px) 360px, 70vw"
+        sizes="(min-width: 768px) 400px, 75vw"
         fetchPriority="high"
         width={640}
         height={640}
-        className="size-[75%] rounded-bl-[50%]"
+        className="h-auto w-[75%] rounded-bl-[50%]"
         alt={`Ilustração de ${profile.name}`}
       />
     </div>
