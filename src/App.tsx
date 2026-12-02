@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { Analytics } from '@vercel/analytics/react'
 
 import { AboutDialog } from '@/components/AboutDialog'
 import { Dock } from '@/components/Dock'
@@ -143,6 +144,10 @@ export default function App() {
           />
         </Suspense>
       )}
+
+      {/* Visitas (Vercel Web Analytics, sem cookies). Com HashRouter a seção fica depois do "#",
+          então cada troca é informada à mão; só envia dados no site publicado na Vercel. */}
+      <Analytics route={location.pathname} path={location.pathname} />
 
       {/* Notificação estilo macOS no canto (anunciada por leitores de tela) */}
       <div role="status" aria-live="polite" className="pointer-events-none fixed top-9 right-3 z-50">
