@@ -14,7 +14,7 @@ export const projectsIntro =
 
 /** Texto do card final que leva ao GitHub */
 export const moreProjectsNote =
-  'Veja o código do HelpDesk e acompanhe o que estou construindo no meu GitHub.'
+  'Veja o código do HelpDesk e deste portfólio e acompanhe o que estou construindo no meu GitHub.'
 
 /*
  * Projetos privados: detalhe em `features` o que você construiu e em `tech` a stack
@@ -145,6 +145,7 @@ export const projectGroups: ProjectGroup[] = [
           'Modo escuro, navegação por teclado e redução de movimento',
           'Conteúdo tipado em arquivos de dados',
         ],
+        repoUrl: 'https://github.com/diegoflausino45/portfolio',
         icon: AppWindow,
         cover: { image: portfolioCover, colors: ['#38bdf8', '#2563eb'] },
       },
