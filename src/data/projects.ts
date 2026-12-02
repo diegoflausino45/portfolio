@@ -3,10 +3,15 @@ import type { Project, ProjectGroup } from '@/types'
 import { sgsstCaseStudy } from '@/data/caseStudies'
 
 import financeiraCover from '@/assets/projetos/financeira.webp'
+import financeiraCoverSmall from '@/assets/projetos/financeira-400.webp'
 import menuzeiroCover from '@/assets/projetos/menuzeiro.webp'
+import menuzeiroCoverSmall from '@/assets/projetos/menuzeiro-400.webp'
 import padariaCover from '@/assets/projetos/padaria.webp'
+import padariaCoverSmall from '@/assets/projetos/padaria-400.webp'
 import portfolioCover from '@/assets/projetos/portfolio.webp'
+import portfolioCoverSmall from '@/assets/projetos/portfolio-400.webp'
 import sgsstCover from '@/assets/projetos/sgsst.webp'
+import sgsstCoverSmall from '@/assets/projetos/sgsst-400.webp'
 
 /** Descrição no topo da página de projetos */
 export const projectsIntro =
@@ -21,8 +26,9 @@ export const moreProjectsNote =
  * real. Quem avalia não consegue abrir o código, então a descrição é a única prova.
  * Ao deixar um repositório público, adicione `repoUrl` e tire `isPrivate`.
  *
- * Capas: salve o print em `src/assets/projetos/` (WebP, ~800px de largura), importe-o
- * aqui e passe em `cover.image`. Sem print, a capa mostra o ícone sobre o degradê.
+ * Capas: salve o print em `src/assets/projetos/` (WebP, 800px de largura, mais uma cópia de 400px
+ * com o sufixo -400), importe os dois aqui e passe em `cover.image` e `cover.imageSmall`.
+ * Sem print, a capa mostra o ícone sobre o degradê.
  */
 export const projectGroups: ProjectGroup[] = [
   {
@@ -45,7 +51,7 @@ export const projectGroups: ProjectGroup[] = [
         featured: true,
         inProduction: true,
         icon: Croissant,
-        cover: { image: padariaCover, colors: ['#57534e', '#1c1917'] },
+        cover: { image: padariaCover, imageSmall: padariaCoverSmall, colors: ['#57534e', '#1c1917'] },
       },
       {
         name: 'Menuzeiro',
@@ -63,7 +69,7 @@ export const projectGroups: ProjectGroup[] = [
         featured: true,
         inProduction: true,
         icon: Store,
-        cover: { image: menuzeiroCover, colors: ['#fb923c', '#c2410c'] },
+        cover: { image: menuzeiroCover, imageSmall: menuzeiroCoverSmall, colors: ['#fb923c', '#c2410c'] },
       },
     ],
   },
@@ -85,7 +91,7 @@ export const projectGroups: ProjectGroup[] = [
         featured: true,
         inProduction: true,
         icon: HardHat,
-        cover: { image: sgsstCover, colors: ['#60a5fa', '#1d4ed8'] },
+        cover: { image: sgsstCover, imageSmall: sgsstCoverSmall, colors: ['#60a5fa', '#1d4ed8'] },
         caseStudy: sgsstCaseStudy,
       },
       {
@@ -132,8 +138,9 @@ export const projectGroups: ProjectGroup[] = [
           'Dados isolados por conta com row-level security',
         ],
         liveUrl: 'https://gestao-financeira-two-kappa.vercel.app',
+        repoUrl: 'https://github.com/diegoflausino45/GestaoFinanceira',
         icon: Wallet,
-        cover: { image: financeiraCover, colors: ['#34d399', '#0f766e'] },
+        cover: { image: financeiraCover, imageSmall: financeiraCoverSmall, colors: ['#34d399', '#0f766e'] },
       },
       {
         name: 'Este portfólio',
@@ -147,7 +154,7 @@ export const projectGroups: ProjectGroup[] = [
         ],
         repoUrl: 'https://github.com/diegoflausino45/portfolio',
         icon: AppWindow,
-        cover: { image: portfolioCover, colors: ['#38bdf8', '#2563eb'] },
+        cover: { image: portfolioCover, imageSmall: portfolioCoverSmall, colors: ['#38bdf8', '#2563eb'] },
       },
     ],
   },

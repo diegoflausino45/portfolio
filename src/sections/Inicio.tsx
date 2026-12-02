@@ -3,6 +3,7 @@ import { ArrowRight, Download, Github, Mail } from 'lucide-react'
 
 // Versão recortada (fundo transparente), para combinar com o modo claro e o escuro
 import photo from '@/assets/foto-perfil-recorte.webp'
+import photoSmall from '@/assets/foto-perfil-recorte-320.webp'
 
 import { Panel } from '@/components/Panel'
 import { ProjectCard } from '@/components/ProjectCard'
@@ -11,12 +12,18 @@ import { homeShortcuts } from '@/data/navigation'
 import { featuredProjects } from '@/data/projects'
 import { profile, services, stats } from '@/data/profile'
 
-/** Foto de perfil (640px em WebP com transparência — mantenha a imagem leve ao trocá-la). */
+/**
+ * Foto de perfil (WebP com transparência em 640px e 320px, para o celular baixar a
+ * menor). É o maior elemento da página no computador, então carrega com prioridade.
+ */
 function ProfilePhoto() {
   return (
     <div className="flex items-center justify-center">
       <img
         src={photo}
+        srcSet={`${photoSmall} 320w, ${photo} 640w`}
+        sizes="(min-width: 768px) 360px, 70vw"
+        fetchPriority="high"
         width={640}
         height={640}
         className="size-[75%] rounded-bl-[50%]"
@@ -64,10 +71,10 @@ export function Inicio() {
 
       {featuredProjects.length > 0 && (
         <>
-          <SubTitle>Projetos em destaque</SubTitle>
+          <SubTitle as="h2">Projetos em destaque</SubTitle>
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {featuredProjects.map((project) => (
-              <ProjectCard key={project.name} project={project} />
+              <ProjectCard key={project.name} project={project} headingLevel="h3" />
             ))}
           </div>
           <Link
@@ -80,12 +87,12 @@ export function Inicio() {
         </>
       )}
 
-      <SubTitle>O que eu faço</SubTitle>
+      <SubTitle as="h2">O que eu faço</SubTitle>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {services.map(({ title, description, icon: Icon }) => (
           <Card key={title} interactive className="p-6">
             <Icon className="mb-2.5 size-6 text-accent" aria-hidden="true" />
-            <h4 className="mb-1.5 text-base font-bold text-ink">{title}</h4>
+            <h3 className="mb-1.5 text-base font-bold text-ink">{title}</h3>
             <p className="text-sm text-muted">{description}</p>
           </Card>
         ))}

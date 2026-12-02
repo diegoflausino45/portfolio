@@ -59,7 +59,7 @@ export function AboutDialog({ open, onClose }: AboutDialogProps) {
         </div>
 
         <div className="mt-4 flex flex-col items-center text-center">
-          <Avatar className="size-31 ring-1 ring-black/10" />
+          <Avatar className="size-31 ring-1 ring-black/10" sizes="124px" />
 
           <h2 id="about-title" className="mt-5 text-[27px] leading-tight font-bold text-[#1d1d1f] dark:text-[#f5f5f7]">
             {profile.name}

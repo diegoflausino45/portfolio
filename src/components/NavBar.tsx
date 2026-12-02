@@ -37,12 +37,12 @@ export function NavBar({ onOpenAbout }: { onOpenAbout: () => void }) {
         type="button"
         onClick={onOpenAbout}
         aria-haspopup="dialog"
-        aria-label={`Sobre ${profile.name}`}
         title={`Sobre ${profile.name}`}
         className="-m-1 flex flex-none items-center gap-3 rounded-xl p-1 text-left transition-colors hover:bg-brand-soft sm:-m-1.5 sm:p-1.5"
       >
         <Avatar className="size-8 sm:size-10" alt="" />
-        <span className="hidden sm:block">
+        {/* No celular o nome some da tela, mas continua sendo o nome do botão para leitores de tela */}
+        <span className="sr-only sm:not-sr-only sm:block">
           <span className="block text-sm font-bold text-ink">{profile.name}</span>
           <span className="block text-xs text-muted">{profile.shortRole}</span>
         </span>

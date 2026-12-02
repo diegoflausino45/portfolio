@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ComponentType } from 'react'
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { Analytics } from '@vercel/analytics/react'
 
@@ -14,16 +14,34 @@ import { useTheme } from '@/lib/theme'
 import type { MenuAction } from '@/types'
 
 import { Inicio } from '@/sections/Inicio'
-import { Sobre } from '@/sections/Sobre'
-import { Formacao } from '@/sections/Formacao'
-import { Experiencia } from '@/sections/Experiencia'
-import { Projetos } from '@/sections/Projetos'
-import { EstudoDeCaso } from '@/sections/EstudoDeCaso'
-import { Stack } from '@/sections/Stack'
-import { Contato } from '@/sections/Contato'
+
+/** Componente baixado sob demanda, a partir do export nomeado `name` do módulo */
+function lazyNamed<K extends string, P extends object>(load: () => Promise<Record<K, ComponentType<P>>>, name: K) {
+  return lazy(() => load().then((module) => ({ default: module[name] })))
+}
+
+// Só a página inicial vai no pacote principal. As outras seções ficam em arquivos
+// separados e são baixadas em segundo plano assim que o navegador fica ocioso
+// (veja o efeito abaixo), para a troca de aba continuar instantânea.
+const loadSobre = () => import('@/sections/Sobre')
+const loadFormacao = () => import('@/sections/Formacao')
+const loadExperiencia = () => import('@/sections/Experiencia')
+const loadProjetos = () => import('@/sections/Projetos')
+const loadEstudoDeCaso = () => import('@/sections/EstudoDeCaso')
+const loadStack = () => import('@/sections/Stack')
+const loadContato = () => import('@/sections/Contato')
+const sectionLoaders = [loadProjetos, loadExperiencia, loadSobre, loadStack, loadFormacao, loadContato, loadEstudoDeCaso]
+
+const Sobre = lazyNamed(loadSobre, 'Sobre')
+const Formacao = lazyNamed(loadFormacao, 'Formacao')
+const Experiencia = lazyNamed(loadExperiencia, 'Experiencia')
+const Projetos = lazyNamed(loadProjetos, 'Projetos')
+const EstudoDeCaso = lazyNamed(loadEstudoDeCaso, 'EstudoDeCaso')
+const Stack = lazyNamed(loadStack, 'Stack')
+const Contato = lazyNamed(loadContato, 'Contato')
 
 // O terminal só é baixado na primeira vez que alguém o abre
-const Terminal = lazy(() => import('@/components/Terminal').then((module) => ({ default: module.Terminal })))
+const Terminal = lazyNamed(() => import('@/components/Terminal'), 'Terminal')
 
 export default function App() {
   const location = useLocation()
@@ -34,6 +52,17 @@ export default function App() {
   const [aboutOpen, setAboutOpen] = useState(false)
   const [terminal, setTerminal] = useState({ loaded: false, open: false, command: undefined as string | undefined })
   const [notice, setNotice] = useState<string | null>(null)
+
+  // Baixa as outras seções em segundo plano depois que a página inicial já apareceu
+  useEffect(() => {
+    const prefetch = () => sectionLoaders.forEach((load) => void load())
+    if ('requestIdleCallback' in window) {
+      const id = requestIdleCallback(prefetch, { timeout: 3000 })
+      return () => cancelIdleCallback(id)
+    }
+    const id = setTimeout(prefetch, 1500)
+    return () => clearTimeout(id)
+  }, [])
 
   // Cada troca de seção volta o scroll interno para o topo — antes de pintar,
   // para a seção nova não aparecer por um quadro na posição de scroll da anterior.
@@ -116,17 +145,19 @@ export default function App() {
             className="scrollbar-slim min-h-0 flex-1 overflow-y-auto px-6 py-10 md:px-13"
           >
             {/* A key remonta a seção a cada troca, para a animação de entrada do Panel rodar */}
-            <Routes key={location.pathname}>
-              <Route path="/" element={<Inicio />} />
-              <Route path="/sobre" element={<Sobre />} />
-              <Route path="/formacao" element={<Formacao />} />
-              <Route path="/experiencia" element={<Experiencia />} />
-              <Route path="/projetos" element={<Projetos />} />
-              <Route path="/projetos/:slug" element={<EstudoDeCaso />} />
-              <Route path="/stack" element={<Stack />} />
-              <Route path="/contato" element={<Contato />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
+            <Suspense fallback={null}>
+              <Routes key={location.pathname}>
+                <Route path="/" element={<Inicio />} />
+                <Route path="/sobre" element={<Sobre />} />
+                <Route path="/formacao" element={<Formacao />} />
+                <Route path="/experiencia" element={<Experiencia />} />
+                <Route path="/projetos" element={<Projetos />} />
+                <Route path="/projetos/:slug" element={<EstudoDeCaso />} />
+                <Route path="/stack" element={<Stack />} />
+                <Route path="/contato" element={<Contato />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </Suspense>
           </main>
         </div>
       </div>

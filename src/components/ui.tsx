@@ -24,8 +24,9 @@ export function SectionHeader({ eyebrow, title, description }: SectionHeaderProp
 /* ------------------------------------------------------------------ */
 /* Subtítulo dentro de uma seção                                       */
 /* ------------------------------------------------------------------ */
-export function SubTitle({ children }: { children: ReactNode }) {
-  return <h3 className="mt-8 mb-4 text-base font-bold text-ink first:mt-0">{children}</h3>
+/** Nível do título: h3 nas seções (abaixo do h2 do SectionHeader); h2 na página inicial, que só tem o h1 */
+export function SubTitle({ children, as: Tag = 'h3' }: { children: ReactNode; as?: 'h2' | 'h3' }) {
+  return <Tag className="mt-8 mb-4 text-base font-bold text-ink first:mt-0">{children}</Tag>
 }
 
 /* ------------------------------------------------------------------ */

@@ -1,5 +1,9 @@
 # Portfólio — Diego Flausino
 
+[![Build](https://github.com/diegoflausino45/portfolio/actions/workflows/build.yml/badge.svg)](https://github.com/diegoflausino45/portfolio/actions/workflows/build.yml)
+
+[![Página inicial do portfólio, com barra de menu, janela e Dock no estilo macOS](public/og-image.jpg)](https://diegoflausino.vercel.app)
+
 Portfólio pessoal construído como um **desktop macOS dentro do navegador**: barra de menu
 funcional, Dock, janela de aplicativo que não rola (só o conteúdo interno rola) e um terminal
 que responde a comandos de verdade.

@@ -28,7 +28,16 @@ function ProjectCover({ project }: { project: Project }) {
         </div>
 
         {cover.image ? (
-          <img src={cover.image} alt="" loading="lazy" className="min-h-0 w-full flex-1 object-cover object-top" />
+          <img
+            src={cover.image}
+            srcSet={cover.imageSmall ? `${cover.imageSmall} 400w, ${cover.image} 800w` : undefined}
+            sizes="(min-width: 1280px) 330px, (min-width: 640px) 45vw, 90vw"
+            width={800}
+            height={354}
+            alt=""
+            loading="lazy"
+            className="min-h-0 w-full flex-1 object-cover object-top"
+          />
         ) : (
           <div className="flex flex-1 flex-col items-center justify-center gap-2 bg-[radial-gradient(var(--color-line-strong)_1px,transparent_1px)] bg-size-[14px_14px]">
             <span className="flex size-12 items-center justify-center rounded-2xl shadow-lg" style={{ background: gradient }}>
@@ -47,14 +56,20 @@ function ProjectCover({ project }: { project: Project }) {
   )
 }
 
-export function ProjectCard({ project }: { project: Project }) {
+interface ProjectCardProps {
+  project: Project
+  /** h4 dentro dos grupos da página Projetos; h3 na página inicial, logo abaixo de um h2 */
+  headingLevel?: 'h3' | 'h4'
+}
+
+export function ProjectCard({ project, headingLevel: Heading = 'h4' }: ProjectCardProps) {
   const { name, description, tech, repoUrl, liveUrl, isPrivate, features, caseStudy } = project
 
   return (
     <Card interactive className="group flex flex-col overflow-hidden">
       <ProjectCover project={project} />
 
-      <h4 className="mb-1.5 text-base font-bold text-ink">{name}</h4>
+      <Heading className="mb-1.5 text-base font-bold text-ink">{name}</Heading>
       <div className="mb-3 flex-1">
         <p className="text-sm text-muted">{description}</p>
 

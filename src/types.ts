@@ -126,8 +126,10 @@ export interface CaseStudy {
 
 /** Capa do card de projeto: uma janela estilo macOS sobre um fundo em degradê */
 export interface ProjectCover {
-  /** Print da tela (de `src/assets/projetos/`). Sem print, a janela mostra o ícone do projeto */
+  /** Print da tela (de `src/assets/projetos/`, 800px). Sem print, a janela mostra o ícone do projeto */
   image?: string
+  /** O mesmo print com 400px, baixado no celular no lugar do de 800px */
+  imageSmall?: string
   /** Cores do degradê de fundo, do canto superior esquerdo ao inferior direito */
   colors: [string, string]
 }
