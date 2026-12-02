@@ -19,6 +19,10 @@ npm run build       # tsc -b (typecheck) + vite build -> dist/
 npm run preview     # preview the production build
 ```
 
+The downloadable résumé `public/curriculo-diego-flausino.pdf` is generated from
+`curriculo/curriculo.html` by printing it with headless Chrome (the exact command is in that file's
+header comment). Edit the HTML and regenerate; don't edit the PDF by hand.
+
 There is no lint script and no test suite configured. `npm run build` is the closest thing to a
 correctness check available (it runs `tsc -b` before bundling, so type errors fail the build).
 

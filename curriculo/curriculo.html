@@ -1,0 +1,326 @@
+<!doctype html>
+<!--
+  Fonte do currículo em PDF servido pelo site (public/curriculo-diego-flausino.pdf).
+  Para gerar de novo depois de editar, rode na raiz do projeto:
+    "C:/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --no-pdf-header-footer
+      --virtual-time-budget=5000 --print-to-pdf=public/curriculo-diego-flausino.pdf curriculo/curriculo.html
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Currículo — Diego Vinicius Consentino Flausino</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      :root {
+        --ink: #111827;
+        --body: #374151;
+        --muted: #6b7280;
+        --brand: #2563eb;
+        --line: #e5e7eb;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      body {
+        width: 210mm;
+        padding: 10mm 14mm 6mm;
+        font-family: Roboto, Arial, sans-serif;
+        font-size: 8.8pt;
+        line-height: 1.36;
+        color: var(--body);
+        background: #fff;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      header {
+        padding-bottom: 3.2mm;
+        border-bottom: 2px solid var(--brand);
+      }
+      h1 {
+        font-size: 20pt;
+        font-weight: 900;
+        line-height: 1.1;
+        color: var(--ink);
+      }
+      .role {
+        margin-top: 0.8mm;
+        font-size: 11pt;
+        font-weight: 700;
+        color: var(--brand);
+      }
+      .contact {
+        margin-top: 1.8mm;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6mm 3.2mm;
+        font-size: 8.6pt;
+        color: var(--body);
+      }
+      .contact.links {
+        margin-top: 0.6mm;
+      }
+      .contact span + span::before {
+        content: '·';
+        margin-right: 3.2mm;
+        color: var(--muted);
+      }
+      .contact a,
+      .inline-link {
+        color: var(--brand);
+      }
+
+      section {
+        margin-top: 2.6mm;
+      }
+      h2 {
+        margin-bottom: 1.6mm;
+        padding-bottom: 0.8mm;
+        border-bottom: 1px solid var(--line);
+        font-size: 9.2pt;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--brand);
+      }
+      .summary {
+        text-align: justify;
+      }
+
+      .item + .item {
+        margin-top: 2mm;
+      }
+      .item-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 4mm;
+        align-items: baseline;
+      }
+      .item-title {
+        font-size: 9.8pt;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .item-title .org {
+        font-weight: 500;
+        color: var(--body);
+      }
+      .item-meta {
+        flex: none;
+        font-size: 8.4pt;
+        color: var(--muted);
+      }
+      .item-sub {
+        font-size: 8.4pt;
+        color: var(--brand);
+      }
+      ul {
+        margin-top: 0.8mm;
+        padding-left: 4.2mm;
+      }
+      li + li {
+        margin-top: 0.4mm;
+      }
+      li::marker {
+        color: var(--brand);
+      }
+      .tech {
+        margin-top: 0.6mm;
+        font-size: 8.4pt;
+        color: var(--muted);
+      }
+      strong {
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 30mm 1fr;
+        gap: 0.8mm 3mm;
+      }
+      .grid dt {
+        font-weight: 700;
+        color: var(--ink);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Diego Vinicius Consentino Flausino</h1>
+      <p class="role">Desenvolvedor Full Stack</p>
+      <p class="contact">
+        <span>diegocflausino@gmail.com</span>
+        <span>(14) 99775-4810</span>
+        <span>Cafelândia, SP · remoto ou presencial com mudança</span>
+      </p>
+      <p class="contact links">
+        <span><a href="https://diegoflausino.vercel.app">diegoflausino.vercel.app</a></span>
+        <span><a href="https://www.linkedin.com/in/diego-flausino/">linkedin.com/in/diego-flausino</a></span>
+        <span><a href="https://github.com/diegoflausino45">github.com/diegoflausino45</a></span>
+      </p>
+    </header>
+
+    <section>
+      <h2>Resumo</h2>
+      <p class="summary">
+        Desenvolvedor Full Stack formado em Análise e Desenvolvimento de Sistemas (FATEC Lins). Desenvolvo sistemas web
+        de ponta a ponta, do banco ao deploy, com React, Next.js, TypeScript, Node.js, PostgreSQL e SQL Server. Hoje
+        meus sistemas estão em produção na Ultra Displays, num cliente real e no Menuzeiro, meu SaaS de cardápios
+        online. A base em infraestrutura e suporte de TI me ajuda a entender como os sistemas rodam de verdade.
+      </p>
+    </section>
+
+    <section>
+      <h2>Experiência</h2>
+
+      <div class="item">
+        <div class="item-head">
+          <p class="item-title">Analista de TI Pleno <span class="org">· Ultra Displays</span></p>
+          <p class="item-meta">ago/2026 – atual · Cafelândia/SP</p>
+        </div>
+        <ul>
+          <li>
+            Desenvolvi o <strong>SGSST</strong>, sistema de Segurança e Saúde do Trabalho em produção que unificou o
+            controle de EPI e a Análise Preliminar de Risco (APR) em um só login, banco e deploy, com treinamentos,
+            exames (NR-07), eventos do eSocial e documentos legais (PGR, PCMSO, LTCAT e PPP) em PDF.
+          </li>
+          <li>
+            Documentos com selo de integridade (SHA-256) e trilha de auditoria, permissões por perfil (PCM, SESMT e
+            admin) e teste de fumaça com 28 verificações do fluxo da APR.
+          </li>
+          <li>
+            Desenvolvi o <strong>SBTi Manager</strong>, inventário de emissões de gases de efeito estufa com motor de
+            cálculo que reproduz a Ferramenta GHG Protocol oficial (FGV), validado por testes automatizados.
+          </li>
+          <li>Implantação dos sistemas com Docker e nginx; administração de Windows Server, Active Directory e suporte de TI.</li>
+        </ul>
+        <p class="tech">React · TypeScript · Node.js · Express · Prisma · SQL Server · Vitest · Docker</p>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <p class="item-title">Analista de TI Jr. <span class="org">· Ultra Displays</span></p>
+          <p class="item-meta">ago/2025 – jul/2026 · Cafelândia/SP</p>
+        </div>
+        <ul>
+          <li>Desenvolvi os primeiros sistemas internos da empresa: controle de EPI, controle de uniformes e lista de ramais.</li>
+          <li>Windows Server e Active Directory (usuários e permissões), firewall, suporte N1 e N2, análise de logs e automações.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <p class="item-title">Analista de Suporte <span class="org">· FoxLink Telecom</span></p>
+          <p class="item-meta">jun/2025 – ago/2025 · Cafelândia/SP</p>
+        </div>
+        <ul>
+          <li>Suporte a clientes (remoto e presencial), roteadores, switches e Mikrotik, e redes FTTH (OLTs e ONUs).</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <p class="item-title">Estágios <span class="org">· Prefeitura Municipal de Cafelândia e Meganet@DataBlue</span></p>
+          <p class="item-meta">jan/2021 – fev/2023 · Cafelândia/SP</p>
+        </div>
+        <ul>
+          <li>Manutenção de computadores e redes, suporte a sistemas internos e apoio no desenvolvimento web.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projetos</h2>
+
+      <div class="item">
+        <div class="item-head">
+          <p class="item-title">Padaria Delícias Artesanais <span class="org">→ Menuzeiro (SaaS próprio)</span></p>
+          <p class="item-meta">2026 · em produção</p>
+        </div>
+        <p class="item-sub">
+          <a href="https://padaria-delicias.vercel.app">padaria-delicias.vercel.app</a> ·
+          <a href="https://menuzeiro.vercel.app">menuzeiro.vercel.app</a>
+        </p>
+        <ul>
+          <li>
+            Sistema de pedidos de um cliente real: cardápio, sacola, Pix com QR code, encomenda de bolos e painel com
+            pedidos em tempo real, financeiro e clientes.
+          </li>
+          <li>
+            Transformei o sistema no Menuzeiro: várias lojas, cada uma no próprio endereço, assinatura pelo Mercado
+            Pago e uma central para criar lojas e controlar mensalidades.
+          </li>
+        </ul>
+        <p class="tech">Next.js 15 · React 19 · TypeScript · Supabase · Mercado Pago · Tailwind CSS · Vercel</p>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <p class="item-title">HelpDesk <span class="org">· código aberto</span></p>
+          <p class="item-meta"><a class="inline-link" href="https://github.com/diegoflausino45/HelpDesk">github.com/diegoflausino45/HelpDesk</a></p>
+        </div>
+        <ul>
+          <li>
+            Sistema de chamados de TI com SLA em horas úteis reavaliado por tarefa agendada, anexos, histórico,
+            notificações e relatórios com exportação em PDF e Excel.
+          </li>
+        </ul>
+        <p class="tech">React · Express 5 · TypeScript · Prisma · PostgreSQL · JWT · Docker</p>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <p class="item-title">Gestão Financeira</p>
+          <p class="item-meta">2026</p>
+        </div>
+        <ul>
+          <li>
+            Finanças pessoais com fatura por ciclo, empréstimos (Price e SAC) e row-level security, em React e Supabase
+            (<a class="inline-link" href="https://gestao-financeira-two-kappa.vercel.app">demo</a>).
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Tecnologias</h2>
+      <dl class="grid">
+        <dt>Front-end</dt>
+        <dd>React, Next.js, Tailwind CSS, React Router, TanStack Query, React Hook Form, Recharts</dd>
+        <dt>Back-end</dt>
+        <dd>Node.js, Express, Prisma ORM, Zod, JWT, APIs REST</dd>
+        <dt>Linguagens e dados</dt>
+        <dd>JavaScript, TypeScript, SQL · PostgreSQL, SQL Server, Supabase</dd>
+        <dt>Ferramentas</dt>
+        <dd>Git, GitHub, Docker, nginx, Vercel, Vitest, Mercado Pago</dd>
+        <dt>Infraestrutura</dt>
+        <dd>Windows Server, Active Directory, redes, firewall, PowerShell</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Formação e idiomas</h2>
+      <dl class="grid">
+        <dt>Formação</dt>
+        <dd>Análise e Desenvolvimento de Sistemas, FATEC Lins (2022 – 2024) · Técnico em Desenvolvimento de Sistemas, ETEC (2020 – 2021)</dd>
+        <dt>Idiomas</dt>
+        <dd>Português nativo · Inglês intermediário (leitura de documentação técnica)</dd>
+      </dl>
+    </section>
+  </body>
+</html>
