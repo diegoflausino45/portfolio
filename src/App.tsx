@@ -106,7 +106,7 @@ export default function App() {
       <MenuBar theme={theme} onToggleTheme={toggleTheme} onAction={handleMenuAction} />
 
       {/* "Área de trabalho": centraliza a janela no espaço abaixo da barra de menu */}
-      <div className="flex min-h-0 flex-1 items-center justify-center px-[3vw] py-[3vh]">
+      <div className="flex min-h-0 flex-1 items-center justify-center p-2 sm:px-[3vw] sm:py-[3vh]">
         <div className="flex h-[min(780px,100%)] w-[min(1220px,100%)] flex-col overflow-hidden rounded-2xl bg-window shadow-[var(--shadow-window)]">
           <TitleBar breadcrumb={breadcrumb} />
           <NavBar onOpenAbout={() => setAboutOpen(true)} />

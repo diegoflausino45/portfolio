@@ -9,13 +9,14 @@ import {
 } from 'lucide-react'
 import type { MenuBarMenu, NavItem } from '@/types'
 
+/** Abas na ordem de interesse de quem avalia: projetos e experiência logo depois do início */
 export const navItems: NavItem[] = [
   { path: '/', label: 'Início', breadcrumb: 'início', icon: Home },
-  { path: '/sobre', label: 'Sobre', breadcrumb: 'sobre', icon: User },
-  { path: '/formacao', label: 'Formação', breadcrumb: 'formação', icon: GraduationCap },
-  { path: '/experiencia', label: 'Experiência', breadcrumb: 'experiência', icon: Briefcase },
   { path: '/projetos', label: 'Projetos', breadcrumb: 'projetos', icon: FolderKanban },
+  { path: '/experiencia', label: 'Experiência', breadcrumb: 'experiência', icon: Briefcase },
+  { path: '/sobre', label: 'Sobre', breadcrumb: 'sobre', icon: User },
   { path: '/stack', label: 'Stack', breadcrumb: 'stack', icon: Wrench },
+  { path: '/formacao', label: 'Formação', breadcrumb: 'formação', icon: GraduationCap },
   { path: '/contato', label: 'Contato', breadcrumb: 'contato', icon: Mail },
 ]
 

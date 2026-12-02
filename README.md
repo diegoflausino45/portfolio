@@ -44,7 +44,8 @@ para não piscar no carregamento.
 | UI        | [React](https://react.dev) 19 + TypeScript             |
 | Estilo    | [Tailwind CSS](https://tailwindcss.com) 4 (CSS-first)  |
 | Rotas     | [React Router](https://reactrouter.com) 7 (HashRouter) |
-| Animações | [Framer Motion](https://www.framer.com/motion/)        |
+| Animações | CSS (keyframes no `@theme` do Tailwind)                |
+| Visitas   | [Vercel Web Analytics](https://vercel.com/analytics)   |
 | Ícones    | [Lucide React](https://lucide.dev)                     |
 
 ## Decisões técnicas

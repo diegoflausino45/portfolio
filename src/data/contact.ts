@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, MapPin, Phone } from 'lucide-react'
+import { Github, Linkedin, Mail, MapPin, MessageCircle } from 'lucide-react'
 import type { ContactItem } from '@/types'
 import { profile } from './profile'
 
@@ -10,10 +10,11 @@ export const contactItems: ContactItem[] = [
     icon: Mail,
   },
   {
-    label: 'Telefone',
+    // Abre a conversa no WhatsApp já com uma mensagem pronta (recrutadores no Brasil preferem)
+    label: 'WhatsApp',
     value: profile.phone,
-    href: `tel:+55${profile.phone.replace(/\D/g, '')}`,
-    icon: Phone,
+    href: `https://wa.me/55${profile.phone.replace(/\D/g, '')}?text=${encodeURIComponent(profile.whatsappMessage)}`,
+    icon: MessageCircle,
   },
   {
     label: 'Localização',

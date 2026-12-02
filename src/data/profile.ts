@@ -35,7 +35,8 @@ export const profile = {
   available: true,
   availabilityLabel: 'Disponível para novas oportunidades',
   workPreference: 'Remoto ou presencial com mudança de cidade',
-  contactNote: 'Prefiro contato por e-mail ou LinkedIn — costumo responder em até 1 dia útil.',
+  contactNote: 'Respondo por e-mail, LinkedIn ou WhatsApp, normalmente em até 1 dia útil.',
+  whatsappMessage: 'Olá, Diego! Vi seu portfólio e gostaria de conversar.',
   greeting: 'Olá, eu sou o Diego 👋',
   headline:
     'Desenvolvo sistemas web de ponta a ponta, do banco ao deploy, com React, Next.js, TypeScript, Node.js e PostgreSQL. Hoje eles rodam na empresa onde trabalho, num cliente real e no Menuzeiro, meu SaaS de cardápios online. Baseado em Cafelândia, SP.',

@@ -49,9 +49,9 @@ export function Inicio() {
           </div>
 
           {/* Estatísticas rápidas */}
-          <div className="mt-9 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="mt-9 grid grid-cols-3 gap-2.5 sm:gap-4">
             {stats.map(({ value, label }) => (
-              <Card key={label} className="text-center">
+              <Card key={label} className="px-2 py-4 text-center sm:p-5">
                 <strong className="block text-2xl text-accent">{value}</strong>
                 <span className="text-xs text-muted">{label}</span>
               </Card>

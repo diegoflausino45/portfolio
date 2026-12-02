@@ -13,7 +13,7 @@ const dots = [
 
 export function TitleBar({ breadcrumb }: TitleBarProps) {
   return (
-    <div className="flex h-[46px] flex-none items-center justify-between gap-3 border-b border-line-strong bg-brand-soft px-4">
+    <div className="flex h-10 flex-none items-center sm:h-[46px] justify-between gap-3 border-b border-line-strong bg-brand-soft px-4">
       <div className="flex flex-none gap-2" aria-hidden="true">
         {dots.map((dot) => (
           <span key={dot.key} className={`inline-block size-3 rounded-full ${dot.color}`} />

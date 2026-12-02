@@ -29,7 +29,8 @@ correctness check available (it runs `tsc -b` before bundling, so type errors fa
 ## Architecture
 
 - **Stack**: Vite 6, React 19 + TypeScript, Tailwind CSS 4 (CSS-first, no `tailwind.config.js`),
-  React Router 7 (`HashRouter`), Framer Motion, Lucide icons.
+  React Router 7 (`HashRouter`), Lucide icons, Vercel Web Analytics. Animations are plain CSS
+  keyframes in `src/index.css` (`animate-panel-in`, `animate-window-open`), gated by `motion-safe:`.
 - **Content/presentation split**: all copy lives in `src/data/*.ts`, typed against
   `src/types.ts`. Components render whatever the data files provide and have no hardcoded
   content. When asked to change site text, edit the relevant `src/data/` file, not the

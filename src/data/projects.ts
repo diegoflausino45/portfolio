@@ -139,7 +139,7 @@ export const projectGroups: ProjectGroup[] = [
         name: 'Este portfólio',
         description:
           'Site pessoal com cara de macOS: barra de menu, Dock e um terminal funcional, com o conteúdo separado da apresentação.',
-        tech: ['React 19', 'TypeScript', 'Tailwind CSS 4', 'Framer Motion', 'Vite'],
+        tech: ['React 19', 'TypeScript', 'Tailwind CSS 4', 'Vite', 'Vercel Analytics'],
         features: [
           'Terminal com comandos, histórico e autocompletar',
           'Modo escuro, navegação por teclado e redução de movimento',
